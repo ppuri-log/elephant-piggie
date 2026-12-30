@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF1D9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211A14" media="(prefers-color-scheme: dark)">
+<title>엘리펀트 앤 피기 25권</title>
+<style>
+/* =====================================================================
+   룩 설계 메모 — 엘리펀트 앤 피기 25권
+   이 페이지가 책 밖으로 나오면 무엇일지, 서로 다른 재료와 색으로 세 가지를 먼저 그려 보았다.
+   1) 도서관 나무 책장 — 갈색 나무 결 위에 25권의 책등이 나란히 꽂혀 있고, 책등을 빼면
+      표지가 펼쳐지는 느낌. (재료: 나무 · 색: 월넛 브라운)
+   2) 스탬프 수집 여권 — 흰 종이 카드에 잉크 도장을 하나씩 모아 가는 여행 여권.
+      (재료: 흰 카드지 · 색: 잉크 블루와 빨강)
+   3) 모 윌렘스 그림책의 펼친 면 — 버터빛 종이 위에 피기 핑크와 제럴드 회색 말풍선이
+      주고받는 한 장면. (재료: 버터 크림 종이 · 색: 피기 핑크 + 제럴드 그레이)
+
+   고른 것: 3번. 《Elephant & Piggie》는 말풍선 그 자체가 그림인 책이라, 이 페이지도
+   버터 크림(#FBF1D9) 종이 한 장을 펼친 면처럼 만들었다.
+   - 바탕은 버터 크림 종이(라이트 #FBF1D9 / 다크 #211A14 — 불 끈 책방의 색),
+     책 면은 그보다 한 겹 밝은 크림(#FFF9E9)에 잔점 무늬(속표지 느낌).
+   - 25권은 각각 말풍선 타일. 안 읽은 책은 아직 비어 있는 버터색 말풍선,
+     읽은 책은 피기 핑크(#FBD3DF) 말풍선에 핑크 잉크 도장(✓)이 찍힌다.
+   - 진행 현황은 제럴드(회색 #DFE7ED) 말풍선, 뽑기 결과는 피기(핑크 #F9C9D8) 말풍선.
+   - 테마 묶음은 목록 위쪽 가장자리에 꽂힌 책갈피 탭(묶음 색 밑줄 + 점)으로 거른다.
+   - 제목·권번호는 Jua, 본문은 Pretendard, 영문 원제만 Bodoni Moda 이탤릭.
+   - 책을 열면 모바일은 아래에서 말풍선 시트가 올라오고, 넓은 화면에서는 오른쪽 책 면이 펼쳐진다.
+   ===================================================================== */
+:root{
+  color-scheme: light dark;
+  --font-display: 'Jua', 'Pretendard', sans-serif;
+  --font-body: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-en: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+
+  --paper:#FBF1D9;
+  --paper-2:#F6E7C4;
+  --sheet:#FFF9E9;
+  --sheet-edge:#E9D8B2;
+  --dot: rgba(160,128,70,.15);
+  --ink:#32291F;
+  --ink-2:#5E5244;
+  --ink-3:#6A5A45;
+  --line:#E3CFA4;
+  --pink:#D9537A;
+  --pink-btn:#C93B6B;
+  --pink-btn-press:#A82E58;
+  --pink-btn-ink:#FFFFFF;
+  --pink-btn-shadow:#8F2449;
+  --pink-ink:#9E2B54;
+  --pink-soft:#FBE0E8;
+  --pink-bubble:#F9C9D8;
+  --pink-edge:#E58AA7;
+  --gray-bubble:#DFE7ED;
+  --gray-ink:#33475A;
+  --gray-soft:#EAF0F4;
+  --gray-edge:#B9C8D4;
+  --tile-empty:#F7ECCF;
+  --tile-empty-edge:#DCC592;
+  --tile-read:#FBD3DF;
+  --tile-read-edge:#E38BA8;
+  --tile-shadow: rgba(120,90,40,.20);
+  --shadow: rgba(90,62,26,.24);
+  --butter-ink:#7A5A12;
+  --stamp-bg:#C93B6B;
+  --stamp-ink:#FFFFFF;
+  --track-bg: rgba(255,255,255,.6);
+  --close-bg: rgba(50,41,31,.08);
+  --focus:#2E6FD9;
+  --blob-a: rgba(249,201,216,.55);
+  --blob-b: rgba(223,231,237,.60);
+  --blob-c: rgba(250,220,150,.40);
+  --backdrop: rgba(40,28,14,.42);
+  --yt-bg:#FFF3F0;
+  --yt-ink:#A9251D;
+  --yt-line:#E7B3AC;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#211A14;
+    --paper-2:#2A2119;
+    --sheet:#2B2219;
+    --sheet-edge:#3B2E22;
+    --dot: rgba(255,230,180,.06);
+    --ink:#F7EAD0;
+    --ink-2:#DFCFAF;
+    --ink-3:#C7B49A;
+    --line:#5A4835;
+    --pink:#F291B0;
+    --pink-btn:#F291B0;
+    --pink-btn-press:#D2728F;
+    --pink-btn-ink:#3A1622;
+    --pink-btn-shadow:#8A4A60;
+    --pink-ink:#FFC2D6;
+    --pink-soft:#4A2B37;
+    --pink-bubble:#5A3040;
+    --pink-edge:#B65B7E;
+    --gray-bubble:#2E3D4A;
+    --gray-ink:#D5E4F0;
+    --gray-soft:#2C353D;
+    --gray-edge:#5C7386;
+    --tile-empty:#33291D;
+    --tile-empty-edge:#5C4A34;
+    --tile-read:#5A3040;
+    --tile-read-edge:#C4678B;
+    --tile-shadow: rgba(0,0,0,.42);
+    --shadow: rgba(0,0,0,.55);
+    --butter-ink:#F0C870;
+    --stamp-bg:#F291B0;
+    --stamp-ink:#3A1622;
+    --track-bg: rgba(0,0,0,.28);
+    --close-bg: rgba(255,240,210,.12);
+    --focus:#8FB8FF;
+    --blob-a: rgba(90,48,64,.55);
+    --blob-b: rgba(46,61,74,.60);
+    --blob-c: rgba(90,66,28,.35);
+    --backdrop: rgba(0,0,0,.58);
+    --yt-bg:#3A211D;
+    --yt-ink:#FFB6AD;
+    --yt-line:#7E4740;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;
+  font-family:var(--font-body);font-size:15px;line-height:1.55;color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(60% 42% at 100% -4%, var(--blob-a), transparent 70%),
+    radial-gradient(52% 40% at -8% 22%, var(--blob-b), transparent 70%),
+    radial-gradient(42% 30% at 110% 70%, var(--blob-c), transparent 70%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body.no-scroll{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3,p,ol{margin:0}
+
+.page{
+  max-width:1180px;margin:0 auto;
+  padding:calc(18px + env(safe-area-inset-top)) 14px calc(52px + env(safe-area-inset-bottom));
+}
+
+/* ---------- cover ---------- */
+.cover{display:flex;flex-direction:column;gap:14px}
+.cover-main{min-width:0}
+.title{
+  font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1.2;
+  letter-spacing:-.01em;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+}
+.title-badge{
+  display:inline-block;background:var(--pink-btn);color:var(--pink-btn-ink);
+  font-family:var(--font-display);font-size:.5em;line-height:1;padding:.44em .66em .38em;
+  border-radius:999px;transform:rotate(-3deg);box-shadow:2px 2px 0 var(--pink-btn-shadow);
+  white-space:nowrap;
+}
+.progress-bubble{
+  position:relative;margin-top:14px;background:var(--gray-bubble);color:var(--gray-ink);
+  border-radius:22px;padding:13px 16px 15px;max-width:520px;
+  box-shadow:0 3px 0 var(--tile-shadow);
+}
+.progress-bubble::after{
+  content:"";position:absolute;left:28px;bottom:-7px;width:16px;height:16px;
+  background:var(--gray-bubble);transform:rotate(45deg);border-radius:0 0 5px 0;
+}
+.progress-bubble.complete{box-shadow:0 3px 0 var(--tile-shadow), 0 0 0 3px var(--pink-edge)}
+.progress-text{font-size:16px;font-weight:700;line-height:1.35}
+.progress-text strong{display:inline-block;font-family:var(--font-display);font-weight:400;font-size:29px;line-height:1;color:var(--pink-ink);margin:0 1px;transform:translateY(2px)}
+.progress-track{
+  margin-top:10px;height:12px;border-radius:999px;background:var(--track-bg);overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(40,30,10,.12);
+}
+.progress-fill{
+  display:block;height:100%;width:0%;min-width:0;border-radius:999px;
+  background:linear-gradient(90deg, var(--pink), #EE8FAE);
+  transition:width .4s cubic-bezier(.2,.8,.2,1);
+}
+.reads-note{margin-top:9px;font-size:13px;line-height:1.4;color:var(--gray-ink);opacity:.92}
+.reads-note b{font-family:var(--font-display);font-weight:400;font-size:15px}
+
+.cover-side{display:flex;flex-direction:column;gap:8px}
+.pick-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  min-height:52px;padding:0 22px;border-radius:999px;
+  background:var(--pink-btn);color:var(--pink-btn-ink);
+  font-family:var(--font-display);font-size:18px;line-height:1.1;
+  box-shadow:0 4px 0 var(--pink-btn-shadow);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.pick-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pink-btn-shadow)}
+.pick-dice{font-size:20px;line-height:1}
+
+/* ---------- cluster tabs (책갈피) ---------- */
+.tabs-wrap{
+  position:sticky;top:0;z-index:30;margin:10px -14px 0;padding:8px 14px 10px;
+  background:linear-gradient(to bottom, var(--paper) 72%, transparent);
+}
+.tabs{
+  display:flex;gap:8px;overflow-x:auto;padding:4px 2px 2px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  padding:0 13px;border-radius:14px 14px 10px 10px;
+  background:transparent;border:2px solid transparent;border-bottom-width:3px;
+  font-family:var(--font-display);font-size:15px;color:var(--ink-2);white-space:nowrap;
+  scroll-snap-align:start;transition:background .15s ease, color .15s ease;
+}
+.tab-dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--pink));flex:0 0 auto}
+.tab-count{font-family:var(--font-body);font-size:12px;font-weight:700;color:var(--ink-3);margin-left:1px}
+.tab[aria-pressed="true"]{
+  background:var(--sheet);border-color:var(--line);border-bottom-color:var(--c,var(--pink));
+  color:var(--ink);box-shadow:0 2px 0 var(--tile-shadow);
+}
+.tab:active{transform:translateY(1px)}
+
+.hint{font-size:13px;line-height:1.5;color:var(--ink-3);margin:2px 4px 10px;word-break:keep-all}
+
+/* ---------- board ---------- */
+.board{
+  background-color:var(--sheet);border-radius:26px;padding:14px;
+  box-shadow:0 3px 0 var(--sheet-edge), 0 18px 40px -26px var(--shadow);
+  background-image:radial-gradient(var(--dot) 1.2px, transparent 1.3px);
+  background-size:18px 18px;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 10px;padding-bottom:8px}
+.tile{
+  --tile-bg:var(--tile-empty);--tile-edge:var(--tile-empty-edge);
+  position:relative;display:flex;min-width:0;min-height:128px;
+  background:var(--tile-bg);border-radius:20px;
+  box-shadow:inset 0 0 0 2px var(--tile-edge), 0 3px 0 var(--tile-shadow);
+  transition:background .2s ease, box-shadow .2s ease;
+}
+.tile::after{
+  content:"";position:absolute;left:22px;bottom:-7px;width:14px;height:14px;
+  background:var(--tile-bg);transform:rotate(45deg);border-radius:0 0 5px 0;
+  transition:background .2s ease;pointer-events:none;
+}
+.tile.read{--tile-bg:var(--tile-read);--tile-edge:var(--tile-read-edge)}
+.tile-open{
+  position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:stretch;
+  text-align:left;padding:11px 12px 10px;border-radius:20px;min-width:0;
+  transition:transform .1s ease;
+}
+.tile-open:active{transform:scale(.98)}
+.tile-num{display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:15px;line-height:1;color:var(--ink-2)}
+.tile-dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--pink));flex:0 0 auto}
+.tile-ko{
+  font-family:var(--font-display);font-weight:400;font-size:17px;line-height:1.28;
+  color:var(--ink);margin-top:7px;padding-right:34px;word-break:keep-all;overflow-wrap:anywhere;
+}
+.tile-en{
+  font-family:var(--font-en);font-style:italic;font-size:12.5px;line-height:1.32;color:var(--ink-3);
+  margin-top:4px;padding-right:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.tile-meta{
+  margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:700;line-height:1.3;color:var(--ink-2);
+  min-height:0;
+}
+.tile-meta:empty{display:none}
+
+.stamp{
+  position:absolute;z-index:2;top:7px;right:7px;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;border:2px dashed var(--tile-edge);color:var(--ink-3);
+  background:transparent;transition:transform .12s ease, background .18s ease, border-color .18s ease, color .18s ease;
+}
+.stamp svg{width:20px;height:20px;display:block}
+.stamp:active{transform:scale(.9)}
+.tile.read .stamp{
+  background:var(--stamp-bg);border:2px solid var(--stamp-bg);color:var(--stamp-ink);
+  transform:rotate(-7deg);
+}
+.tile.read .stamp.pop{animation:stampIn .42s cubic-bezier(.2,1.5,.4,1)}
+@keyframes stampIn{
+  0%{transform:scale(2.3) rotate(-24deg);opacity:0}
+  60%{transform:scale(.88) rotate(-7deg);opacity:1}
+  100%{transform:scale(1) rotate(-7deg)}
+}
+
+/* ---------- sheet (bottom sheet / side drawer) ---------- */
+.sheet-wrap,.pick-wrap{position:fixed;inset:0;z-index:100;display:flex}
+.backdrop{position:absolute;inset:0;background:var(--backdrop);opacity:0;transition:opacity .25s ease}
+.sheet-wrap.open .backdrop,.pick-wrap.open .backdrop{opacity:1}
+
+.panel{
+  position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;
+  background:var(--paper);border-radius:26px 26px 0 0;max-height:90vh;max-height:90dvh;
+  box-shadow:0 -8px 40px rgba(30,20,10,.32);
+  transform:translateY(104%);transition:transform .32s cubic-bezier(.2,.85,.25,1);
+}
+.sheet-wrap.open .panel{transform:translateY(0)}
+.panel-grip{width:44px;height:5px;border-radius:99px;background:var(--line);margin:9px auto 2px;flex:0 0 auto}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px 8px 20px;flex:0 0 auto}
+.panel-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.panel-num{font-family:var(--font-display);font-size:17px;line-height:1;color:var(--ink-2);margin-right:2px}
+.cluster-pill{
+  display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;line-height:1.2;
+  padding:5px 10px;border-radius:999px;white-space:nowrap;
+}
+.value-pill{
+  display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;line-height:1.2;
+  padding:5px 10px;border-radius:999px;background:var(--pink-soft);color:var(--pink-ink);white-space:nowrap;
+}
+.close-btn{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--close-bg);color:var(--ink);font-size:17px;line-height:1;
+  transition:transform .1s ease;
+}
+.close-btn:active{transform:scale(.92)}
+.panel-scroll{
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:2px 20px calc(28px + env(safe-area-inset-bottom));
+}
+
+.sheet-title{font-family:var(--font-display);font-weight:400;font-size:29px;line-height:1.2;color:var(--ink);margin-top:8px;word-break:keep-all}
+.sheet-en{font-family:var(--font-en);font-style:italic;font-size:16px;line-height:1.35;color:var(--ink-3);margin-top:6px}
+.sheet-short{
+  margin-top:10px;padding:9px 14px;border-radius:14px;background:var(--gray-soft);color:var(--gray-ink);
+  font-size:14.5px;font-weight:700;line-height:1.5;word-break:keep-all;
+}
+
+.record{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.stamp-big{
+  display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 12px;border-radius:999px;
+  font-family:var(--font-display);font-size:16px;line-height:1.1;
+  background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 2px var(--tile-empty-edge);
+  transition:background .18s ease, color .18s ease, box-shadow .18s ease, transform .1s ease;
+}
+.stamp-big-icon{
+  display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+  border:2px dashed var(--tile-empty-edge);font-size:14px;line-height:1;color:var(--ink-3);
+}
+.stamp-big[aria-pressed="true"]{background:var(--stamp-bg);color:var(--stamp-ink);box-shadow:none}
+.stamp-big[aria-pressed="true"] .stamp-big-icon{border:2px solid var(--stamp-ink);color:var(--stamp-ink)}
+.stamp-big:active{transform:scale(.96)}
+.stamp-big.pop .stamp-big-icon{animation:iconPop .36s cubic-bezier(.2,1.5,.4,1)}
+@keyframes iconPop{0%{transform:scale(1.9)}60%{transform:scale(.9)}100%{transform:scale(1)}}
+
+.counter{
+  display:inline-flex;align-items:center;gap:2px;min-height:48px;padding:2px;border-radius:999px;
+  background:var(--sheet);box-shadow:inset 0 0 0 2px var(--line);
+}
+.step{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:600;line-height:1;color:var(--ink)}
+.step:active{background:var(--pink-soft)}
+.step:disabled{opacity:.32}
+.cnt-val{min-width:72px;text-align:center;font-size:14px;line-height:1.2;color:var(--ink-2);white-space:nowrap}
+.cnt-val strong{font-family:var(--font-display);font-weight:400;font-size:20px;color:var(--ink);margin-right:2px}
+
+.memo-label{display:block;margin:18px 0 6px;font-family:var(--font-display);font-size:15.5px;line-height:1.2;color:var(--pink-ink)}
+.memo-input{
+  display:block;width:100%;min-height:48px;padding:11px 14px;border-radius:16px;
+  border:2px solid var(--line);background:var(--sheet);color:var(--ink);
+  font:inherit;font-size:16px;line-height:1.4;outline:none;appearance:none;-webkit-appearance:none;
+}
+.memo-input::placeholder{color:var(--ink-3);opacity:.82;font-size:14.5px}
+.memo-input:focus{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+
+.block{margin-top:14px;padding:13px 15px 14px;border-radius:18px}
+.block h3{font-family:var(--font-display);font-weight:400;font-size:16px;line-height:1.3;margin-bottom:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.block h3 span{font-family:var(--font-body);font-size:12px;font-weight:700;opacity:.85}
+.block p{font-size:15px;line-height:1.74;color:var(--ink);word-break:keep-all}
+.block-point{background:var(--pink-soft)}
+.block-point h3{color:var(--pink-ink)}
+.block-why{background:var(--gray-soft)}
+.block-why h3{color:var(--gray-ink)}
+.block-read{background:var(--paper-2)}
+.block-read h3{color:var(--butter-ink)}
+
+/* ---------- pick dialog ---------- */
+.pick-wrap{align-items:center;justify-content:center;padding:16px}
+.pick-card{
+  position:relative;z-index:1;width:min(350px,100%);max-height:92vh;max-height:92dvh;overflow-y:auto;
+  background:var(--paper);border-radius:28px;padding:22px 18px 18px;
+  box-shadow:0 20px 60px -10px rgba(30,20,10,.45), inset 0 0 0 2px var(--sheet-edge);
+  transform:scale(.92) translateY(10px);opacity:0;
+  transition:transform .26s cubic-bezier(.2,1.4,.4,1), opacity .2s ease;
+}
+.pick-wrap.open .pick-card{transform:none;opacity:1}
+.pick-heading{font-family:var(--font-display);font-weight:400;font-size:21px;line-height:1.2;color:var(--pink-ink);text-align:center;margin-bottom:14px}
+.pick-close{position:absolute;top:10px;right:10px}
+.pick-bubble{position:relative;background:var(--pink-bubble);border-radius:24px;padding:17px 15px 16px;text-align:center;margin-bottom:18px}
+.pick-bubble::after{content:"";position:absolute;left:30px;bottom:-8px;width:18px;height:18px;background:var(--pink-bubble);transform:rotate(45deg);border-radius:0 0 6px 0}
+.pick-bubble.pop{animation:pickPop .34s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pickPop{0%{transform:scale(.9)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pick-bubble.rolling .pick-title{opacity:.72}
+.pick-num{display:inline-block;font-family:var(--font-display);font-size:14px;line-height:1.1;color:var(--pink-ink);background:var(--sheet);border-radius:999px;padding:4px 11px}
+.pick-title{font-family:var(--font-display);font-weight:400;font-size:25px;line-height:1.22;color:var(--ink);margin-top:9px;word-break:keep-all;overflow-wrap:anywhere}
+.pick-en{font-family:var(--font-en);font-style:italic;font-size:14.5px;line-height:1.35;color:var(--ink-2);margin-top:5px}
+.pick-short{font-size:14px;line-height:1.5;color:var(--ink-2);margin-top:9px;word-break:keep-all}
+.pick-scope{display:flex;gap:4px;background:var(--paper-2);padding:4px;border-radius:999px}
+.scope-btn{flex:1;min-height:44px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink-2);padding:0 6px;line-height:1.2}
+.scope-btn.is-on{background:var(--sheet);color:var(--ink);box-shadow:0 2px 0 var(--tile-shadow)}
+.pick-note{margin-top:10px;font-size:13px;line-height:1.5;color:var(--ink-2);text-align:center;min-height:1.5em;word-break:keep-all}
+.pick-actions{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pick-open{
+  min-height:52px;border-radius:999px;background:var(--pink-btn);color:var(--pink-btn-ink);
+  font-family:var(--font-display);font-size:18px;box-shadow:0 4px 0 var(--pink-btn-shadow);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.pick-open:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pink-btn-shadow)}
+.pick-again{min-height:48px;border-radius:999px;background:var(--sheet);color:var(--ink);font-family:var(--font-display);font-size:16px;box-shadow:inset 0 0 0 2px var(--line)}
+.pick-again:active{background:var(--pink-soft)}
+.pick-open:disabled,.pick-again:disabled{opacity:.55}
+
+/* ---------- wide ---------- */
+@media (min-width:760px){
+  .page{padding:calc(26px + env(safe-area-inset-top)) 24px calc(60px + env(safe-area-inset-bottom))}
+  .cover{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:28px}
+  .cover-main{flex:1;min-width:0}
+  .cover-side{flex:0 0 auto;align-items:flex-end}
+  .title{font-size:44px}
+  .pick-btn{width:auto;min-height:56px;padding:0 26px;font-size:19px}
+  .tabs-wrap{margin:12px 0 0;padding:10px 0 12px}
+  .hint{margin:4px 6px 12px;font-size:13.5px}
+  .board{padding:20px;border-radius:30px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(162px,1fr));gap:18px 14px}
+  .tile{min-height:134px}
+  .tile-ko{font-size:18px}
+  .tile-en{font-size:13px}
+  .tile-open{padding:13px 14px 11px}
+  .stamp{top:8px;right:8px}
+}
+@media (min-width:900px){
+  .panel{
+    left:auto;top:0;bottom:0;width:min(460px,46vw);max-height:none;
+    border-radius:28px 0 0 28px;transform:translateX(105%);
+    box-shadow:-10px 0 40px rgba(30,20,10,.32);
+  }
+  .sheet-wrap.open .panel{transform:translateX(0)}
+  .panel-grip{display:none}
+  .panel-head{padding-top:16px}
+  .panel-scroll{padding-bottom:36px}
+}
+
+/* ---------- upgrade: real cover, youtube link, listen buttons ---------- */
+.tile{min-height:0;flex-direction:column}
+.tile-top{position:relative;padding:10px 10px 0}
+.tile-open{padding:9px 10px 9px}
+.tile-cover{
+  position:relative;display:block;width:100%;aspect-ratio:5/7;border-radius:12px;overflow:hidden;
+  background:linear-gradient(160deg, var(--tile-bg), var(--sheet));
+  box-shadow:0 2px 0 var(--tile-shadow), 0 8px 16px -10px var(--shadow);
+  cursor:pointer;
+}
+.tile-cover:active{transform:scale(.985)}
+.tile-cover-fallback{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:10px;text-align:center;background:var(--tile-bg);
+  background:linear-gradient(160deg, color-mix(in srgb, var(--c, var(--pink)) 24%, var(--sheet)), var(--sheet));
+}
+.tile-cover-fallback .fb-num{font-family:var(--font-display);font-size:12px;line-height:1;color:var(--ink-2);opacity:.85}
+.tile-cover-fallback .fb-animals{font-size:30px;line-height:1.1}
+.tile-cover-fallback .fb-ko{font-family:var(--font-display);font-size:13.5px;line-height:1.28;color:var(--ink);word-break:keep-all}
+.tile-cover-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  opacity:0;transition:opacity .22s ease;
+}
+.tile-cover.has-img .tile-cover-img{opacity:1}
+.tile-cover.has-img .tile-cover-fallback{display:none}
+.tile-ko{padding-right:0;margin-top:7px}
+.tile-en{padding-right:0}
+.stamp{top:auto;bottom:6px;right:6px;background:var(--sheet);box-shadow:0 2px 6px rgba(60,40,10,.18)}
+
+.sheet-head{display:flex;align-items:flex-start;gap:13px;margin-top:8px}
+.sheet-cover{
+  flex:0 0 auto;width:84px;aspect-ratio:5/7;border-radius:10px;overflow:hidden;
+  background:var(--paper-2);box-shadow:0 2px 0 var(--tile-shadow), 0 10px 18px -12px var(--shadow);
+}
+.sheet-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet-cover.broken{display:none}
+.sheet-head-text{flex:1;min-width:0}
+.sheet-head .sheet-title{margin-top:0}
+.sheet-head .sheet-en{margin-top:5px}
+
+.yt-links{display:flex;flex-direction:column}
+.yt-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin-top:12px;padding:0 16px;
+  border-radius:999px;background:var(--yt-bg);color:var(--yt-ink);
+  box-shadow:inset 0 0 0 2px var(--yt-line), 0 3px 0 var(--tile-shadow);
+  font-family:var(--font-display);font-size:17px;line-height:1.1;text-decoration:none;
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.yt-btn:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px var(--yt-line)}
+.yt-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+.block-key{background:var(--pink-soft)}
+.block-key h3{color:var(--pink-ink)}
+.block-extend{background:var(--gray-soft)}
+.block-extend h3{color:var(--gray-ink)}
+.say-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.say-item{background:var(--sheet);border-radius:14px;padding:10px 12px 11px}
+.line-row{display:flex;flex-direction:column;align-items:stretch}
+.line-row .en{
+  display:block;min-width:0;font-family:var(--font-body);font-weight:800;font-size:16px;line-height:1.4;color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.line-row .ko{display:block;font-size:14px;line-height:1.5;color:var(--ink-2);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+.qa-list{display:flex;flex-direction:column;gap:10px}
+.qa-card{background:var(--sheet);border-radius:14px;padding:11px 12px 12px}
+.qa-label{
+  display:inline-block;font-size:11.5px;font-weight:800;line-height:1.1;letter-spacing:.01em;
+  color:var(--pink-ink);background:var(--pink-soft);border-radius:999px;padding:4px 9px;margin-bottom:7px;
+}
+.qa-answer{margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--line)}
+.qa-answer .qa-label{color:var(--gray-ink);background:var(--gray-soft)}
+.qa-answer .line-row .en{font-weight:700}
+
+/* ---------- intro tip (처음 시작 추천) ---------- */
+.start-tip{
+  display:flex;align-items:flex-start;gap:9px;margin:14px 0 0;padding:12px 14px 13px;border-radius:18px;
+  background:var(--paper-2);
+  box-shadow:inset 0 0 0 2px var(--line), 0 3px 0 var(--tile-shadow);
+}
+.start-tip-icon{flex:0 0 auto;font-size:17px;line-height:1.55}
+.start-tip-text{min-width:0;font-size:14px;line-height:1.9;color:var(--ink);word-break:keep-all}
+.start-tip-text b{font-family:var(--font-display);font-weight:400;font-size:15.5px;line-height:1.2;color:var(--butter-ink);margin-right:3px}
+.tip-pick{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.tip-num{font-family:var(--font-display);font-size:13.5px;line-height:1;color:var(--pink-ink)}
+.tip-en{font-family:var(--font-en);font-style:italic;font-size:14.5px;line-height:1.3;color:var(--ink)}
+.tip-arrow{display:inline-block;margin:0 2px;color:var(--ink-3);font-weight:700}
+.tip-sub{
+  display:inline-block;margin-top:5px;padding:3px 10px 2px;border-radius:999px;
+  background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--line);
+  font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink-2);white-space:nowrap;
+}
+
+/* ---------- footer (curated by) ---------- */
+.foot{margin-top:22px}
+.foot-card{
+  display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+  padding:17px 16px 18px;border-radius:24px;
+  background-color:var(--sheet);
+  background-image:radial-gradient(var(--dot) 1.2px, transparent 1.3px);background-size:18px 18px;
+  box-shadow:0 3px 0 var(--sheet-edge), 0 16px 34px -26px var(--shadow);
+}
+.foot-curated{font-size:13.5px;line-height:1.3;color:var(--ink-2);letter-spacing:.01em}
+.foot-curated strong{font-family:var(--font-display);font-weight:400;font-size:16px;color:var(--pink-ink);margin-left:3px}
+.foot-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 20px;
+  border-radius:999px;background:var(--paper-2);color:var(--butter-ink);
+  box-shadow:inset 0 0 0 2px var(--line), 0 2px 0 var(--tile-shadow);
+  font-family:var(--font-display);font-size:15.5px;line-height:1.2;text-decoration:none;
+  transition:transform .08s ease, background .15s ease;
+}
+.foot-link:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px var(--line)}
+.foot-link:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+@media (min-width:760px){
+  .start-tip{margin-top:16px;padding:13px 18px 14px}
+  .start-tip-text{font-size:14.5px}
+  .foot-card{flex-direction:row;justify-content:space-between;text-align:left;padding:15px 22px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="cover">
+    <div class="cover-main">
+      <h1 class="title">엘리펀트 앤 피기 <span class="title-badge">25권</span></h1>
+      <div class="progress-bubble" id="progressBubble">
+        <p class="progress-text">25권 중 <strong id="doneCount">0</strong>권 읽었어요</p>
+        <div class="progress-track" id="progressBar" role="progressbar" aria-label="읽은 책 진행률" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><span class="progress-fill" id="barFill"></span></div>
+        <p class="reads-note" id="readsNote">아직 읽은 책이 없어요. 첫 권을 펼쳐 볼까요?</p>
+      </div>
+    </div>
+    <div class="cover-side">
+      <button type="button" class="pick-btn" id="pickBtn"><span class="pick-dice" aria-hidden="true">🎲</span><span>오늘 읽을 책 뽑기</span></button>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="테마 묶음 고르기">
+    <div class="tabs" id="tabs"></div>
+  </nav>
+
+  <p class="hint">표지 오른쪽 아래 ✓ 를 누르면 읽음 도장이 찍혀요. 표지나 말풍선을 누르면 안을 펼쳐요.</p>
+
+  <main class="board">
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-card">
+      <p class="foot-curated">curated by <strong>@momdays2023</strong><br>12/30~1/6 · 50세트 한정 원서 1권 증정</p>
+      <a class="foot-link" href="https://www.jybooks.com/product/detailView.asp?isProduct=Y&amp;ItemCode=020000000B0DB9AB265209CE7A9DB1C4E78E9E90BD22699F0202F3A645CEE4EF127348DB&amp;GotoPage=1&amp;CategoryID=0&amp;WriterCode=&amp;OrderBy=%ED%95%A0%EC%9D%B8%EC%9C%A8&amp;ListType=gallery&amp;ItemSearch=elephant">📖 노부영에서 엘리펀트 앤 피기 보러가기</a>
+    </div>
+  </footer>
+</div>
+
+<!-- 책 상세 시트 -->
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="backdrop" data-close="sheet"></div>
+  <section class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+    <div class="panel-grip" aria-hidden="true"></div>
+    <header class="panel-head">
+      <div class="panel-tags">
+        <span class="panel-num" id="sheetNum">01</span>
+        <span class="cluster-pill" id="sheetCluster"></span>
+        <span class="value-pill" id="sheetValue"></span>
+      </div>
+      <button type="button" class="close-btn" id="sheetClose" aria-label="닫기">✕</button>
+    </header>
+    <div class="panel-scroll" id="panelScroll">
+      <div class="sheet-head">
+        <div class="sheet-cover" id="sheetCover"><img id="sheetCoverImg" alt="" decoding="async"></div>
+        <div class="sheet-head-text">
+          <h2 class="sheet-title" id="sheetTitle"></h2>
+          <p class="sheet-en" id="sheetEn"></p>
+        </div>
+      </div>
+      <p class="sheet-short" id="sheetShort"></p>
+
+      <div class="yt-links" id="ytLinks">
+        <a class="yt-btn" data-num="1" href="https://www.youtube.com/watch?v=o6HDcCgMG_4" aria-label="유튜브 에피소드 보기: 1번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="2" href="https://www.youtube.com/watch?v=jphttdPKA3k" aria-label="유튜브 에피소드 보기: 2번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="3" href="https://www.youtube.com/watch?v=L6en6Z4JtmM" aria-label="유튜브 에피소드 보기: 3번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="4" href="https://www.youtube.com/watch?v=LvNAqtsyUa8" aria-label="유튜브 에피소드 보기: 4번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="5" href="https://www.youtube.com/watch?v=eeBx3TjK8XE" aria-label="유튜브 에피소드 보기: 5번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="6" href="https://www.youtube.com/watch?v=U5DaJL3Z4Ag" aria-label="유튜브 에피소드 보기: 6번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="7" href="https://www.youtube.com/watch?v=3ALUt2OQ8qU" aria-label="유튜브 에피소드 보기: 7번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="8" href="https://www.youtube.com/watch?v=C6AZ-G4PZLc" aria-label="유튜브 에피소드 보기: 8번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="9" href="https://www.youtube.com/watch?v=BNWEYj_pMuk" aria-label="유튜브 에피소드 보기: 9번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="10" href="https://www.youtube.com/watch?v=4EVKgOFlRRU" aria-label="유튜브 에피소드 보기: 10번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="11" href="https://www.youtube.com/watch?v=cTWB5PE5vMk" aria-label="유튜브 에피소드 보기: 11번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="12" href="https://www.youtube.com/watch?v=LEaec3UZTa4" aria-label="유튜브 에피소드 보기: 12번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="13" href="https://www.youtube.com/watch?v=CT4En1BngF0" aria-label="유튜브 에피소드 보기: 13번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="14" href="https://www.youtube.com/watch?v=jMDT-Yn2-Hw" aria-label="유튜브 에피소드 보기: 14번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="15" href="https://www.youtube.com/watch?v=jLSSmUG1OSg" aria-label="유튜브 에피소드 보기: 15번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="16" href="https://www.youtube.com/watch?v=Y6bvpFla8R4" aria-label="유튜브 에피소드 보기: 16번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="17" href="https://www.youtube.com/watch?v=na4fwjFv8DQ" aria-label="유튜브 에피소드 보기: 17번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="18" href="https://www.youtube.com/watch?v=GtOfaTiNDT0" aria-label="유튜브 에피소드 보기: 18번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="19" href="https://www.youtube.com/watch?v=y-4nYeyzfP0" aria-label="유튜브 에피소드 보기: 19번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="20" href="https://www.youtube.com/watch?v=96M33ix2zGs" aria-label="유튜브 에피소드 보기: 20번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="21" href="https://www.youtube.com/watch?v=KweiSxOA_ZM" aria-label="유튜브 에피소드 보기: 21번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="22" href="https://www.youtube.com/watch?v=8sWlWyKfApc" aria-label="유튜브 에피소드 보기: 22번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="23" href="https://www.youtube.com/watch?v=erDWjFAEnZs" aria-label="유튜브 에피소드 보기: 23번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="24" href="https://www.youtube.com/watch?v=7o4ZlUXLTn0" aria-label="유튜브 에피소드 보기: 24번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+        <a class="yt-btn" data-num="25" href="https://www.youtube.com/watch?v=rwTZogeiHNg" aria-label="유튜브 에피소드 보기: 25번 책 (새 창)" hidden>🎬 유튜브 에피소드 보기</a>
+      </div>
+
+      <div class="record">
+        <button type="button" class="stamp-big" id="sheetStamp" aria-pressed="false"><span class="stamp-big-icon" aria-hidden="true">✓</span><span id="sheetStampText">읽음 도장 찍기</span></button>
+        <div class="counter" role="group" aria-label="읽은 횟수">
+          <button type="button" class="step" id="cntMinus" aria-label="읽은 횟수 줄이기">−</button>
+          <span class="cnt-val"><strong id="cntVal">0</strong>번 읽음</span>
+          <button type="button" class="step" id="cntPlus" aria-label="읽은 횟수 늘리기">+</button>
+        </div>
+      </div>
+
+      <label class="memo-label" for="memoInput">아이가 제일 좋아한 장면</label>
+      <input class="memo-input" id="memoInput" type="text" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="한 줄로 적어 두세요 (예: 펠리컨이 피기를 하늘로 띄운 장면)">
+
+      <section class="block block-key"><h3>핵심 문장 <span>함께 소리 내어 읽어 보세요</span></h3><ul class="say-list" id="sheetKeys"></ul></section>
+      <section class="block block-extend"><h3>확장 질문 <span>아이에게 물어보세요</span></h3><div class="qa-list" id="sheetQas"></div></section>
+
+      <section class="block block-point"><h3>포인트</h3><p id="sheetPoint"></p></section>
+      <section class="block block-why"><h3>중요성 <span>이 책이 알려 주는 것</span></h3><p id="sheetWhy"></p></section>
+      <section class="block block-read"><h3>읽어 줄 때</h3><p id="sheetRead"></p></section>
+    </div>
+  </section>
+</div>
+
+<!-- 랜덤 뽑기 -->
+<div class="pick-wrap" id="pickWrap" hidden>
+  <div class="backdrop" data-close="pick"></div>
+  <section class="pick-card" role="dialog" aria-modal="true" aria-labelledby="pickHeading">
+    <button type="button" class="close-btn pick-close" id="pickClose" aria-label="닫기">✕</button>
+    <p class="pick-heading" id="pickHeading">오늘은 이 책!</p>
+    <div class="pick-bubble" id="pickBubble">
+      <span class="pick-num" id="pickNum">01</span>
+      <h2 class="pick-title" id="pickTitle"></h2>
+      <p class="pick-en" id="pickEn"></p>
+      <p class="pick-short" id="pickShort"></p>
+    </div>
+    <div class="pick-scope" role="group" aria-label="뽑기 범위">
+      <button type="button" class="scope-btn is-on" id="scopeUnread" aria-pressed="true">아직 안 읽은 책</button>
+      <button type="button" class="scope-btn" id="scopeAll" aria-pressed="false">전체 25권</button>
+    </div>
+    <p class="pick-note" id="pickNote"></p>
+    <div class="pick-actions">
+      <button type="button" class="pick-open" id="pickOpen">이 책 펼쳐 보기</button>
+      <button type="button" class="pick-again" id="pickAgain">다시 뽑기</button>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var BOOKS = [{"num": 1, "en": "Today I Will Fly!", "ko": "오늘 나는 날 거야!", "c": 1, "short": "날고 싶은 피기, 안 된다는 제럴드", "value": "용기 · 도움", "point": "피기는 “오늘 나는 날 거야!” 하고 선언하고, 제럴드는 “절대 못 날 거야”라고 단언해요. 그래도 피기는 멈추지 않아요. 강아지에게 쫓겨 큰 점프를 하고, 마지막에는 펠리컨이 끈으로 피기를 하늘로 띄워 주지요. “나는 난 게 아니야, 도움을 받은 거야”라는 피기의 말과, “그럼 나도 내일 날 거야!” 하는 제럴드의 마지막 대사가 유쾌해요.", "why": "안 된다는 말을 들어도 다시 해 보는 용기, 그리고 혼자 힘으로 안 되는 일은 도움을 받아도 된다는 것을 보여 줘요. “난 절대 못 날아” 하던 제럴드가 마지막에 “내일 나도 날 거야!”라고 말하게 되는 변화도 따뜻하지요.", "read": "제럴드의 “너는 절대 못 날 거야!”는 단호하게, 피기의 “해 볼 거야!”는 작아지지 않게 읽어요. “Fly! Fly! Fly!” 반복은 아이가 함께 외치게 하고, 펠리컨과 둥둥 떠 있는 장면에서는 제럴드처럼 깜짝 놀라 주세요."}, {"num": 2, "en": "My Friend Is Sad", "ko": "내 친구가 슬퍼", "c": 1, "short": "변장해도 웃지 않는 친구, 왜 슬플까", "value": "공감 · 위로", "point": "제럴드가 축 처져 있자 피기는 카우보이, 광대, 로봇으로 변장해서 웃게 해 주려고 해요. 그런데도 제럴드는 계속 슬퍼 보여요. 하지만 피기가 자기 모습으로 돌아오자 “네가 여기 있어서 행복해!”라고 말하지요. 사실은 재미있는 걸 피기 없이 봐서 더 슬펐던 거예요. 마지막 “안경을 새로 써야겠어”라는 한마디가 웃음을 남겨요.", "why": "친구를 위로하는 방법은 하나가 아니고, 곁에 있어 주는 것만으로도 큰 위로가 된다는 것을 알려 줘요. 기쁜 일은 함께 봐 줄 사람이 있을 때 더 즐겁다는 것도 배웁니다.", "read": "피기가 변장할 때마다 목소리를 바꿔 주세요. “Yee-haw!”는 씩씩하게, 광대는 신나게, 로봇은 삐리삐리 로봇 목소리로요. 제럴드의 “오오…” 한숨은 길게. 마지막 “안경을 새로 써야겠어”는 장난스럽게 속삭여요."}, {"num": 3, "en": "I Am Invited to a Party!", "ko": "파티에 초대받았어!", "c": 1, "short": "처음 받은 파티 초대장, 뭐 입고 가지?", "value": "설렘 · 믿음", "point": "피기가 생애 처음으로 파티에 초대받아요. 파티 박사인 척하는 제럴드는 “멋진 파티일지, 물놀이 파티일지, 가면 파티일지 모르니 전부 대비해야 해!”라고 말하고, 둘은 옷과 소품을 겹겹이 걸쳐요. 문을 열어 보니 파티는 정말 ‘멋쟁이 물놀이 가면 파티’였고, 모두가 둘처럼 엉뚱한 차림이었답니다.", "why": "처음 해 보는 일 앞의 설렘과 걱정, 친구의 말을 믿어 보는 경험, 그리고 미리 준비하면 어떤 상황이 와도 즐길 수 있다는 자신감을 웃음으로 보여 줘요. “조금 이상해 보여도 괜찮아”라고 말해 주는 책이에요.", "read": "제럴드가 “잠깐!” 하고 외칠 때마다 정말로 멈추며 읽어요. 옷을 하나씩 더할 때마다 “하나 더!” 하고 아이와 함께 세어 보세요. 문을 여는 순간은 몇 박자 멈췄다가 “짠!” 하고 열어요."}, {"num": 4, "en": "There Is a Bird on Your Head!", "ko": "머리에 새가 있대!", "c": 4, "short": "머리에 새 둥지가 생겼어요", "value": "감정 표현 · 배려", "point": "제럴드의 머리에 새 한 마리가 앉고, 피기가 그 상황을 차근차근 알려 줘요. 새는 둥지를 짓고, 알을 낳고, 마침내 병아리가 태어나요. 참다못한 제럴드가 새들에게 정중히 다른 곳으로 가 달라고 말하자, 새들은 피기의 머리로 옮겨 앉아요. “난 이제 행복해! 네 머리에 새가 있잖아!”라는 마지막 대사가 반전이에요.", "why": "짜증 나는 일이 자꾸 커질 때의 마음을 웃음으로 보여 줘요. 참기만 하다가도 “다른 곳으로 가 줘”라고 말로 표현해도 된다는 것, 그리고 자기에게 옮겨 온 상황을 상대는 어떻게 느낄지 생각해 보는 것도 배울 수 있어요.", "read": "피기의 “머리에 새가 있어!”는 조금씩 느리게, 새가 늘어날수록 제럴드의 표정과 목소리도 점점 커지게요. 마지막에는 “지금 누가 행복해? 누가 새를 머리에 이고 있지?” 하고 아이와 웃으며 읽어요."}, {"num": 5, "en": "I Love My New Toy!", "ko": "내 새 장난감", "c": 3, "short": "부러진 장난감, 그리고 화해", "value": "사과 · 화해", "point": "피기가 새 장난감을 자랑하며 나와요. 제럴드가 만져 보다가 장난감이 뚝 부러지고, 피기는 “내 장난감을 부러뜨렸어!” 하고 화를 내요. 그런데 다람쥐가 와서 이건 원래 ‘뚝 끊고 뚝 붙이는 장난감’이라고 알려 주지요. 제럴드는 미안해하고, 피기는 화를 낸 걸 사과해요. “내가 행복한 건 네가 내 친구라서야”라는 말로 끝나요.", "why": "화가 나는 순간과 진심 어린 사과, 그리고 화해를 보여 줘요. 물건보다 친구 마음이 소중하다는 것, 화가 나도 다시 사이좋아질 수 있다는 안심을 줍니다.", "read": "장난감이 부러지는 순간 “어이쿠!” 하고 멈춰요. 피기의 “내 거 부러뜨렸어!”는 크게, 화해할 때의 “미안해”는 작고 다정하게. 마지막 문장은 천천히 읽어요."}, {"num": 6, "en": "I Will Surprise My Friend!", "ko": "친구를 깜짝 놀라게 해 줄 거야!", "c": 2, "short": "바위 양쪽에서 서로를 기다리다", "value": "생각 차이 · 유머", "point": "다람쥐들이 서로 깜짝 놀라게 하는 걸 본 두 친구는 큰 바위 양쪽에 각각 숨어 서로를 놀라게 하기로 해요. 그런데 서로 반대편이라 보이지 않아 기다리기만 하지요. 제럴드는 “피기가 절벽에서 떨어졌나? 큰 새가 데려갔나? 괴물과 싸우는 건가?” 하고 엄청난 걱정을 하고, 피기는 “제럴드가 점심 먹으러 갔나 보다” 하고 생각해요. 서로를 찾아 달려가다 마주치며 결국 깜짝 놀라는 걸로 끝나요.", "why": "같은 상황을 제럴드와 피기가 얼마나 다르게 상상하는지 보여 주면서, 걱정이 커지면 혼자만의 상상이 된다는 것을 알려 줘요. 마음이 놓이지 않으면 확인하러 가 보는 것도 배울 수 있어요.", "read": "제럴드의 걱정은 점점 빠르게, 피기의 “점심?”은 아주 낙천적으로 읽어요. 두 친구가 번갈아 “어디 갔지?” 하는 부분은 같은 리듬으로요. 마지막에 둘이 마주치는 순간은 아이와 함께 “깜짝!” 하고 외쳐요."}, {"num": 7, "en": "Are You Ready to Play Outside?", "ko": "밖에 나가 놀 준비 됐어?", "c": 1, "short": "비 오는 날의 놀이", "value": "감정 전환 · 적응", "point": "피기는 밖에 나가 신나게 놀 생각에 들떠 있어요. 그런데 비가 쏟아지기 시작하고, 피기는 “나는 행복하지 않아!” 하고 울상이 돼요. 제럴드가 “비 오니까 비에서 놀면 되지!” 하고 함께 물웅덩이를 첨벙거리자 금세 신이 나지요. 그런데 비가 그치자 이번에는 “다시 비 오면 안 되나?” 하고 말해요.", "why": "기대대로 안 됐을 때의 실망을 있는 그대로 인정하고, 상황을 바꿀 수 없으면 상황 속에서 즐거움을 찾아보는 마음을 보여 줘요. 기분은 금방 변해도 괜찮다는 것도요.", "read": "피기의 “나는 행복하지 않아!”는 정말 처지게, 빗소리는 “톡 톡 톡” 조용히 손가락으로 두드리며 읽어요. 첨벙첨벙 장면은 신나게, 다시 비를 기다리는 마지막은 장난스럽게요."}, {"num": 8, "en": "Watch Me Throw the Ball!", "ko": "내가 공 던지는 거 봐!", "c": 1, "short": "뒤로 날아간 공도 즐거워요", "value": "즐거움 · 자신감", "point": "제럴드는 공 던지기는 기술과 연습이 필요하다고 말해요. 하지만 피기는 힘껏 던진 공이 뒤로 떨어지는 것도 모르고 “공이 세상을 한 바퀴 돌았다!” 하고 기뻐해요. 제럴드가 “뒤에 떨어졌어”라고 알려 주자 피기는 “그래도 나는 즐거웠어!”라고 말해요. 그걸 본 제럴드도 신나게 공을 던지고 “내가 최고야!” 하고 외쳐요.", "why": "잘하는 것보다 즐기는 마음이 중요하다는 것을 보여 줘요. 결과가 기대와 달라도 과정에서 기쁨을 찾는 법, 그리고 친구에게서 배운 태도를 따라 해 보는 제럴드의 열린 마음도요.", "read": "제럴드의 “기술과 연습이 필요해”는 진지하게, 피기의 “나는 슈퍼 피기!”는 씩씩하게 읽어요. 마지막 제럴드의 “내가 최고야!”는 피기와 똑같이 신나게요. 같은 말이 되풀이되는 재미를 살려 보세요."}, {"num": 9, "en": "Elephants Cannot Dance!", "ko": "코끼리는 춤을 못 춰!", "c": 4, "short": "코끼리만의 춤을 찾아서", "value": "도전 · 개성", "point": "제럴드는 “코끼리는 춤을 못 춰. 책에도 그렇게 써 있어”라고 말해요. 피기는 “해 보지도 않고 어떻게 알아?” 하고 가르쳐 주지요. 제럴드는 피기가 하라는 대로 반대로 해 버리고, 지쳐서 “됐어!” 하고 포기해요. 그런데 다람쥐들이 와서 “제럴드의 춤을 가르쳐 주세요!”라고 하지요. 제럴드는 자기만의 ‘엘리펀트 댄스’를 가르쳐 주게 돼요.", "why": "“나는 못 해”라는 마음에 “한 번 해 볼까?” 하고 첫발을 떼는 용기를 보여 줘요. 남과 다르게 하는 것이 틀린 게 아니라 나만의 멋이 될 수 있다는 것도 알려 줍니다.", "read": "피기의 동작 지령은 리듬 있게(“점프! 점프!”), 제럴드가 반대로 할 때마다 아이와 함께 “반대!” 하고 외쳐요. 마지막에는 다 함께 일어나 엘리펀트 댄스를 춰 보세요."}, {"num": 10, "en": "Pigs Make Me Sneeze!", "ko": "돼지는 내가 재채기하게 해!", "c": 3, "short": "돼지 알레르기인 줄 알았는데", "value": "오해 · 건강", "point": "피기가 옆에 오기만 하면 제럴드가 재채기를 해요. 제럴드는 “나는 돼지 알레르기가 있나 봐! 피기와 이제 친구를 못 하겠어!” 하고 끙끙 앓지요. 고양이 의사 선생님은 “돼지 알레르기가 아니고 감기”라고 알려 줘요. 제럴드는 안심하고 피기에게 달려가고, 재채기는 계속돼요.", "why": "몸이 아플 때의 걱정과 짜증, 그리고 오해가 풀렸을 때의 안도감을 보여 줘요. “몸이 아파서 그런 거지, 친구가 싫어서가 아니야”라고 알려 주고, 재채기 예절과 감기 예방 이야기로 이어 가기 좋아요.", "read": "재채기는 “에취!” 하고 크게 여러 번, 의사 선생님 장면은 차분한 목소리로 읽어요. 제럴드가 “큰일 났다…” 하고 걱정할 때는 표정도 잔뜩 찌푸려 주세요."}, {"num": 11, "en": "I Am Going!", "ko": "나 갈 거야!", "c": 3, "short": "‘나 갈 거야!’의 진짜 뜻", "value": "이별 불안 · 대화", "point": "피기가 “나 갈 거야!”라고 말하자 제럴드는 깜짝 놀라요. “가지 마! 가지 말라고! 넌 갈 수 없어!” 하고 애원을 해요. 그런데 피기가 가는 곳은… 바로 점심 먹으러 가는 거였어요. 제럴드는 안도하고 “나도 갈래!” 하고 따라가지요.", "why": "어린아이에게도 “갈 거야” 같은 한마디가 큰 이별처럼 느껴질 수 있다는 것을 보여 줘요. 좋아하는 사람과 떨어질 때의 불안한 마음을 다정하게 다루고, 말의 앞뒤를 끝까지 듣고 물어보는 것도 알려 줘요.", "read": "제럴드의 “가지 마!”는 점점 처절하게(다음 장면과 이어서 웃음이 되도록), 피기의 “응, 갈 거야”는 담담하게요. 마지막 “점심 먹으러!” 다음에는 몇 박자 쉬어요."}, {"num": 12, "en": "Can I Play Too?", "ko": "나도 같이 놀아도 돼?", "c": 4, "short": "팔 없는 뱀과 공놀이하기", "value": "포용 · 새 방법", "point": "제럴드와 피기가 공놀이를 시작하는데, 뱀이 와서 “나도 끼면 안 돼?” 하고 물어요. 그런데 뱀에게는 공을 받을 팔이 없어요. 그래도 해 보자며 공을 던져 보지만 뱀은 맞고 뒹굴기만 하지요. “됐어…” 하고 주눅 든 뱀에게 피기가 “새 방법을 생각해 보자!” 하고 외쳐요. 셋이서 함께 공놀이를 할 수 있는 새 방법을 찾아내요.", "why": "친구가 끼고 싶다고 할 때 ‘안 되는 이유’보다 ‘함께할 방법’을 찾아보는 마음을 보여 줘요. 다름은 틀린 게 아니라 새 규칙의 시작이라는 것, 먼저 다가온 친구를 따뜻하게 맞이하는 것도요.", "read": "뱀의 “나도 끼워 줘”는 간절하고 귀엽게, 공에 맞는 장면은 “툭! 톡!” 하고 아이와 함께 효과음을 넣어요. 피기의 “새 생각이 필요해!”는 번쩍이는 목소리로요."}, {"num": 13, "en": "We Are in a Book!", "ko": "우리, 책 속에 있대!", "c": 2, "short": "우리가 책 속에 있다고?", "value": "상상 · 독서", "point": "제럴드는 무언가가 자기들을 보고 있다는 걸 알아채고, 둘은 “우리가 책 속에 있다!”는 놀라운 사실을 발견해요. 피기는 책을 읽고 있는 사람에게 “바나나”라고 말하게 해서 제럴드를 빵 터지게 하지요. 그런데 책이 곧 끝난다는 걸 알게 되고, 걱정하다가 기발한 방법을 찾아요 — “다시 처음부터 우리를 읽어 줘!”", "why": "책을 읽는 사람도 이야기의 한 부분이라는 경험을 해요. 책이 끝나는 게 아쉬워도 다시 읽으면 된다는 편안함, 그리고 독서가 함께 웃고 참여하는 놀이가 되는 마법을 보여 줘요.", "read": "이 책은 꼭 소리 내어 읽어 주세요. 아이가 “바나나!”라고 말하게 하면 머리 위로 글자가 튀어 오르는 기분이 들 거예요. “책이 끝나 가고 있어…”에서는 정말 아쉬운 얼굴로, 마지막 “다시 읽어 줄 거지?”에서는 아이를 바라보며 약속해요."}, {"num": 14, "en": "I Broke My Trunk!", "ko": "내 코가 부러졌어!", "c": 2, "short": "길고도 엉뚱한 부상 이야기", "value": "유머 · 이야기 구조", "point": "제럴드가 붕대로 감은 코를 하고 나타나요. “길고도 엉뚱한 이야기야.” 하마를 코로 번쩍 들어 올렸다가, 코뿔소도, 하마 누나와 피아노까지 올렸다고 이야기해요. 피기가 “그래서 코가 부러진 거야?” 하고 묻고, 제럴드는 “아니야, 이야기가 더 있어.” 하지요. 진짜 이유는 신이 나서 피기에게 알리려고 달려오다 넘어졌기 때문이에요. 그 이야기를 들은 피기가 달려가다 또 넘어져서 코가 부러지고, “이것도 길고도 엉뚱한 이야기야…” 하고 끝나요.", "why": "“그래서 그게 코가 부러진 이유야?” “아니, 더 있어”라는 반복이 아이의 웃음을 부르고, 이야기가 차곡차곡 쌓이는 구조를 자연스럽게 경험해요. 과장 이야기의 재미와 끝에서 다시 반복되는 유머를 맛볼 수 있어요.", "read": "제럴드의 이야기는 장면마다 점점 무거워지게, 피기의 “도대체 어떻게 부러진 거야!”는 꾹 참다 터뜨리게 읽어요. 아이가 피기처럼 외치게 해 보세요. 마지막 다람쥐의 질문까지 여운을 남겨요."}, {"num": 15, "en": "Should I Share My Ice Cream?", "ko": "아이스크림, 나눠 먹을까?", "c": 3, "short": "녹기 전에 나눌 수 있었을까", "value": "나눔 · 고민", "point": "제럴드가 커다란 아이스크림을 하나 들고 와요. 피기에게 나눠 줘야 할까요? “나눠 주면 내 몫이 줄어드는데… 그래도 피기는 아이스크림을 좋아하는데…” 하고 생각하고 또 생각하는 동안 아이스크림은 다 녹아 버려요. 제럴드는 엉엉 울고, 그때 피기가 자기 아이스크림을 들고 나타나 제럴드에게 나눠 줘요.", "why": "나눔은 마음이 정해져도 시간이 걸린다는 것, 고민하는 것만으로도 이미 배려가 시작됐다는 것을 보여 줘요. 그리고 나눈 마음은 언젠가 다시 돌아온다는 것을 따뜻하게 그려요.", "read": "제럴드의 속마음은 작은 목소리로, “나눠 줄까?”는 점점 크게요. 녹아 버리는 장면은 정말 안타깝게, 피기가 나타날 때는 목소리를 환하게 바꿔요."}, {"num": 16, "en": "Happy Pig Day!", "ko": "해피 피그 데이!", "c": 4, "short": "누구나의 해피 피그 데이", "value": "포함 · 소속감", "point": "피기가 일 년 중 가장 좋아하는 ‘해피 피그 데이’를 신나게 소개해요. 돼지 노래, 돼지 춤, 돼지 음식, “오잉크 오잉크” 인사까지요. 그런데 제럴드는 점점 시무룩해져요. “나는 코가 있고, 회색이고, 발굽도 없고, 분홍도 아니야. 나는 코끼리라 여기 끼지 못해.” 그때 피기가 “해피 피그 데이는 돼지를 사랑하는 누구나의 날이야!”라고 말해요. 알고 보니 피그 데이를 신나게 즐기던 친구들도 생쥐, 고양이, 곰이 돼지 가면을 쓴 거였어요!", "why": "모두 함께 노는 자리에서 나만 빠진 것 같은 마음을 다뤄요. ‘우리만의 것’이 아니라 ‘좋아하는 마음이면 누구나’라는 포함의 경험, 겉모습이 달라도 함께 축하할 수 있다는 자신감을 줘요.", "read": "“오잉크! 오잉크!”는 여러 장단으로 아이와 함께 외쳐요. 제럴드의 “나는 여기 속하지 않아”는 조용하고 슬프게, 피기의 “누구나의 날이야!”는 환하게 읽어요."}, {"num": 17, "en": "Listen to My Trumpet!", "ko": "내 트럼펫 들어 봐!", "c": 4, "short": "음악이 아니었던 트럼펫 소리", "value": "정직 · 마음 읽기", "point": "피기가 반짝이는 새 트럼펫을 자랑하며 제럴드에게 불어 보여요. 그런데 소리는 시끄럽고 엉망이에요. 솔직히 말해 달라는 피기에게 제럴드는 힘들게 진실을 말해요. “그건 음악이 아니야.” 그런데 피기는 “내가 음악을 하려던 줄 알았어? 나는 코끼리 말을 하려던 거야!”라고 대답해요. 코끼리인 제럴드를 닮고 싶어서였던 거예요.", "why": "상대 마음을 다치지 않게 솔직하게 말하는 어려운 기술을 보여 줘요. 그리고 ‘잘하는 것’보다 ‘너에게 다가가려던 마음’을 봐 주는 것이 우정이라는 것도요.", "read": "트럼펫 소리는 온갖 의성어로 가장 시끄럽고 우스꽝스럽게 불어 주세요. 제럴드가 참는 표정은 얼굴을 찡그리며, 피기의 “너를 닮고 싶었어”는 진심으로 읽어요."}, {"num": 18, "en": "Let’s Go for a Drive!", "ko": "드라이브 가자!", "c": 2, "short": "차가 없어도 드라이브!", "value": "계획 · 상상", "point": "드라이브를 가기로 한 두 친구. 제럴드는 지도, 선글라스, 우산, 가방… 필요한 것을 하나씩 챙기자고 하고, 피기는 “나 있어!” 하며 다 가져와요. “지도, 지도, 지도 있지!” 같은 말놀이도 신이 나지요. 드디어 다 챙겼다 싶었는데, 제럴드가 깨달아요. “우리, 차가 없어.” 하지만 피기는 “해적 놀이 하자!” 하고 새 놀이를 찾아요.", "why": "계획을 세우는 즐거움과 예상하지 못한 빈칸을 웃음으로 보여 줘요. 없는 것은 상상으로 채울 수 있다는 것, 계획이 틀어져도 친구와 함께면 새 놀이가 된다는 것을 알려 줘요.", "read": "“지도, 지도, 지도 있지!” 같은 리듬은 아이가 따라 하게 해요. 제럴드의 계획은 진지하고 꼼꼼하게, 피기의 “나 있어!”는 경쾌하게요. “우리, 차가 없어.” 다음에는 정적 한 박자!"}, {"num": 19, "en": "A Big Guy Took My Ball!", "ko": "큰 녀석이 내 공을 가져갔어!", "c": 4, "short": "큰 녀석의 외로움", "value": "편견 · 공정", "point": "피기가 신나게 놀던 큰 공을 어떤 큰 녀석이 가져가 버려요. 제럴드는 화를 내며 “그게 말이 돼?” 하고 따지러 가지만, 그 ‘큰 녀석’은 제럴드보다도 훨씬 큰 고래였어요. 그런데 고래가 말해요. “그건 내 작은 공이야. 난 너무 커서 아무도 같이 놀아 주지 않아.” 그럼 셋이서 다 같이 즐길 수 있는 새 놀이를 함께 만들어요.", "why": "덩치나 겉모습만 보고 ‘나쁜 녀석’이라고 단정하지 않기, 큰 친구도 외로울 수 있다는 것을 알려 줘요. 그리고 셋이 다 즐길 수 있는 새 놀이를 함께 만드는 경험도요.", "read": "제럴드의 “그건 말이 안 돼!”는 분노 가득하게, 고래의 낮고 큰 목소리는 느릿느릿 무겁게 읽어요. “난 아무도 같이 놀아 주지 않아”는 천천히, 슬프게요."}, {"num": 20, "en": "I’m a Frog!", "ko": "나는 개구리야!", "c": 1, "short": "개구리가 된 피기, 소가 된 제럴드", "value": "상상 · 역할놀이", "point": "피기가 깡충깡충 뛰어오며 “나는 개구리야!”라고 말해요. 제럴드는 깜짝 놀라요. “나도 개구리가 되면 어떡해? 파리도 먹어야 한다고?” 피기가 설명해요. “연기하는 건 진짜가 아닌 척하는 거야. 어른들도 다 해!” 제럴드는 “나는 못 해!” 하며 버티다가 마침내 큰 소리로 외쳐요. “나는 소야! 음매에에!”", "why": "상상 놀이는 무엇이든 되어 볼 수 있는 안전한 연습이라는 것을 보여 줘요. ‘진짜’와 ‘놀이’를 구분하며 즐기는 법, 상대의 상상에 함께 들어가 주는 기쁨을 알려 줘요.", "read": "피기의 “개굴개굴”은 여기저기 뛰어다니며, “못 해! / 할 수 있어!” 주고받기는 점점 빠르게 읽어요. 제럴드의 “음매에에!”는 배에서 울리는 우렁찬 소리로요."}, {"num": 21, "en": "My New Friend Is So Fun!", "ko": "내 새 친구 정말 재밌어!", "c": 3, "short": "새 친구가 생겼을 때", "value": "질투 · 우정", "point": "피기가 새 친구 브라이언(박쥐)과 신나게 놀고 있어요. 제럴드와 뱀은 처음에는 “둘이 재밌게 놀고 있네!” 하고 좋아하지만, 점점 “둘이 저렇게 재밌게 놀면 우리가 필요 없어지는 거 아냐?” 하고 불안해해요. 급히 달려가 보니 둘은 ‘베스트 프렌드 놀이’를 하고 있었어요 — 바로 제럴드와 뱀의 그림을 그리는 놀이였지요.", "why": "내 친구가 다른 친구와 노는 걸 볼 때 드는 질투와 불안을 정면으로 다뤄요. 그 마음이 이상한 게 아니라는 것, 우정은 빼앗기는 게 아니라 넓어지는 것이라는 것을 알려 줘요.", "read": "제럴드와 뱀의 속삭임은 점점 작고 불안하게(“우리가 필요 없어진 걸까…”), 피기와 브라이언의 웃음은 밝게요. 그림을 보여 주는 순간에는 안도하듯 읽어요."}, {"num": 22, "en": "Waiting Is Not Easy!", "ko": "기다리는 건 쉽지 않아!", "c": 3, "short": "하루 종일 기다린 선물", "value": "인내 · 감탄", "point": "피기가 제럴드에게 큰 선물을 준비했다고 말해요. “깜짝 선물이라 말할 수 없어.” 제럴드는 하루 종일 기다려야 해요. “끙…” 하고 투덜대고 “하루를 다 버렸어!” 하고 화를 내지요. 해가 지고 나서 피기가 위를 가리켜요. 밤하늘 가득한 별, 은하수였어요. “기다리길 잘했지?”", "why": "기다림이 얼마나 어려운지 그대로 보여 주고, 그래도 기다린 끝에 만나는 감동을 함께 경험해요. 기다리기 힘들어하는 아이의 마음을 “그럴 수 있어”라고 받아 주기에 좋아요.", "read": "장면이 어두워지는 만큼 천천히 페이지를 넘겨요. 제럴드의 “끙…”은 길고 무겁게, 별을 보는 순간은 목소리를 낮추고 감탄만 남겨요. 읽고 나서 함께 밤하늘 사진을 찾아봐도 좋아요."}, {"num": 23, "en": "I Will Take a Nap!", "ko": "낮잠 잘 거야!", "c": 1, "short": "까칠한 날의 낮잠과 꿈", "value": "기분 · 휴식", "point": "제럴드는 피곤하고 까칠해요. “나 지금 까칠해!” 하며 담요와 인형을 챙겨 낮잠을 자려 하지요. 그런데 피기도 낮잠을 자겠다고 옆에 눕고, 코를 드렁드렁 골아요. 꿈속에서 피기가 순무 머리를 하고 둥둥 떠다니고, 인형들이 말을 걸어요. 제럴드는 꿈에서 깨어나요.", "why": "잠이 부족하면 까칠해진다는 걸 아이도 몸으로 알고 있어요. “나 지금 심통 났어”라고 말로 표현해도 된다는 것, 낮잠이 필요하다는 것, 꿈은 엉뚱하고 재미있다는 것을 웃음으로 전해요.", "read": "제럴드의 “나 지금 까칠해!”는 얼굴을 찌푸리며, 꿈 장면은 아무 규칙 없이 점점 이상하게 읽어요. 순무 머리 장면은 아이가 제일 좋아할 부분이니 크게 연기해요."}, {"num": 24, "en": "I Really Like Slop!", "ko": "나는 슬롭이 좋아!", "c": 2, "short": "한 입 먹어 본 슬롭", "value": "도전 · 다름", "point": "피기가 파리까지 날아다니는 초록색 ‘슬롭’을 들고 와요. “돼지는 정말 슬롭을 좋아해!” 제럴드는 기겁해요. 그런데 “먹어 볼래?” 하는 피기의 얼굴이 시무룩해지자 제럴드는 작은 한 입을 떠요. 맛을 보자 얼굴 색이 변하고 머리가 빙글빙글 돌아요. “으윽! 나는 슬롭 별로 안 좋아해. 하지만 먹어 봐서 좋아. 널 정말 좋아하니까.”", "why": "싫어하는 것도 친구를 위해 한 입 먹어 보는 용기를 보여 줘요. 그리고 정직하게 “나는 안 좋아해”라고 말해도 괜찮다는 것, 서로 다름을 웃으며 바라보는 마음을 알려 줘요.", "read": "“파리가 있는 게 익은 거야!”는 아주 맛있어 보이게(“냠냠!”) 읽어요. 제럴드의 “으윽!”은 얼굴색이 변하는 만큼 여러 번, 피기의 “먹어 볼래?”는 두근거리게요."}, {"num": 25, "en": "The Thank You Book", "ko": "고마워, 고마워!", "c": 5, "short": "모두에게 고마워, 그리고 독자에게", "value": "감사 · 작별", "point": "시리즈의 마지막 권이에요. 피기는 “나는 복 많은 돼지야!”라며 여태까지 만난 친구들 — 다람쥐, 뱀, 비둘기, 파리, 고래, 의사 고양이 — 에게 고맙다고 인사하고 다니는 ‘고마움 축제’를 열어요. 제럴드는 “중요한 누군가를 잊을 거야!” 하고 걱정하지요. 피기는 깜빡하고 제럴드에게 고맙다고 하는 걸 잊지만, 진짜 잊은 사람은 바로… 책을 읽고 있는 ‘우리’였어요.", "why": "시리즈를 닫는 책답게 ‘고마운 사람을 세어 보기’라는 선물을 줍니다. 아이에게 고마운 사람이 누구인지 자연스럽게 이야기하게 하고, 책을 읽어 준 엄마 아빠에게도 고맙다는 말이 닿게 해요.", "read": "피기의 “고마워!”는 신이 나서 리듬 있게, 제럴드의 “너 한 명 빠뜨릴 거야!”는 조바심 나게 읽어요. 마지막 페이지는 아이를 바라보며 천천히, 다정하게 “고마워”라고 말해 주세요."}];
+  /* ---------- upgrade guide: 핵심 문장 · 확장 질문/답변 예시 · 유튜브 공식 영상 ---------- */
+  var GUIDE = {"1":{"yt":"https://www.youtube.com/watch?v=o6HDcCgMG_4","keys":[{"en":"Today I will fly!","ko":"오늘 나는 날 거야!"},{"en":"I am not flying. I am getting help!","ko":"나는 난 게 아니야. 도움을 받은 거야!"}],"qas":[{"q":"Who helped Piggie get up in the sky?","qko":"누가 피기가 하늘에 뜰 수 있게 도와줬을까?","a":"A pelican helped Piggie!","ako":"펠리컨이 도와줬어!"},{"q":"What is something you want to try?","qko":"너는 해 보고 싶은 멋진 일이 뭐야?","a":"I want to fly!","ako":"나는 날고 싶어!"}]},"2":{"yt":"https://www.youtube.com/watch?v=jphttdPKA3k","keys":[{"en":"My friend is sad.","ko":"내 친구가 슬퍼."},{"en":"I am happy because you are here!","ko":"네가 여기 있어서 나는 행복해!"}],"qas":[{"q":"Why was Gerald sad?","qko":"제럴드는 왜 슬펐을까?","a":"He wanted to play with Piggie.","ako":"피기랑 같이 놀고 싶었어."},{"q":"What can you do when your friend is sad?","qko":"친구가 슬플 때 뭐 해 줄 수 있을까?","a":"I can give a big hug!","ako":"꼬옥 안아 줄 수 있어!"}]},"3":{"yt":"https://www.youtube.com/watch?v=L6en6Z4JtmM","keys":[{"en":"I am invited to a party!","ko":"나는 파티에 초대받았어!"},{"en":"We must be ready for anything!","ko":"어떤 파티가 와도 준비돼 있어야 해!"}],"qas":[{"q":"What did Gerald and Piggie wear to the party?","qko":"둘은 파티에 뭘 입고 갔을까?","a":"They wore everything!","ako":"온갖 걸 다 걸쳤어!"},{"q":"What kind of party do you want to have?","qko":"너라면 어떤 파티를 열고 싶어?","a":"A costume party!","ako":"가면 파티!"}]},"4":{"yt":"https://www.youtube.com/watch?v=LvNAqtsyUa8","keys":[{"en":"There is a bird on your head!","ko":"네 머리에 새가 있어!"},{"en":"I am happy because you have a bird on your head!","ko":"네 머리에 새가 있어서 나는 행복해!"}],"qas":[{"q":"What did the birds build on Gerald's head?","qko":"새들은 제럴드 머리에 뭘 지었을까?","a":"A nest!","ako":"둥지를 지었어!"},{"q":"What can you say when something bothers you?","qko":"싫은 일이 생기면 뭐라고 말하면 좋을까?","a":"Please stop!","ako":"그만해 줘!"}]},"5":{"yt":"https://www.youtube.com/watch?v=eeBx3TjK8XE","keys":[{"en":"I love my new toy!","ko":"내 새 장난감이 정말 좋아!"},{"en":"I am happy because you are my friend!","ko":"내가 행복한 건 네가 내 친구라서야!"}],"qas":[{"q":"What happened to Piggie's new toy?","qko":"피기의 새 장난감에 무슨 일이 있었을까?","a":"It broke!","ako":"부러졌어!"},{"q":"What do you say when you make a mistake?","qko":"실수했을 때 뭐라고 말하면 좋을까?","a":"I am sorry.","ako":"미안해."}]},"6":{"yt":"https://www.youtube.com/watch?v=U5DaJL3Z4Ag","keys":[{"en":"I will surprise my friend!","ko":"친구를 깜짝 놀라게 해 줄 거야!"},{"en":"Surprise!","ko":"깜짝!"}],"qas":[{"q":"Why could the friends not see each other?","qko":"두 친구는 왜 서로 못 봤을까?","a":"They hid on different sides!","ako":"서로 다른 쪽에 숨었어!"},{"q":"What can you do when you feel worried?","qko":"걱정이 될 때는 어떻게 하면 좋을까?","a":"I can ask a grown-up.","ako":"어른한테 물어보면 돼!"}]},"7":{"yt":"https://www.youtube.com/watch?v=3ALUt2OQ8qU","keys":[{"en":"Are you ready to play outside?","ko":"밖에 나가 놀 준비 됐어?"},{"en":"I am not happy.","ko":"나는 행복하지 않아."}],"qas":[{"q":"How did Piggie feel when it rained?","qko":"비가 왔을 때 피기 기분은 어땠을까?","a":"Piggie was sad.","ako":"피기는 슬펐어."},{"q":"What can you play in the rain?","qko":"비 오는 날에는 뭘 하고 놀 수 있을까?","a":"Jump in puddles!","ako":"물웅덩이에서 첨벙첨벙!"}]},"8":{"yt":"https://www.youtube.com/watch?v=C6AZ-G4PZLc","keys":[{"en":"Watch me throw the ball!","ko":"내가 공 던지는 거 봐!"},{"en":"I am having fun!","ko":"나는 즐거워!"}],"qas":[{"q":"Where did the ball go?","qko":"공은 어디로 날아갔을까?","a":"It went behind Piggie!","ako":"피기 뒤로 갔어!"},{"q":"Is it okay if you are not the best?","qko":"잘하지 못해도 괜찮을까?","a":"Yes, I still had fun!","ako":"응, 그래도 즐거웠어!"}]},"9":{"yt":"https://www.youtube.com/watch?v=BNWEYj_pMuk","keys":[{"en":"Elephants cannot dance!","ko":"코끼리는 춤을 못 춰!"},{"en":"I will teach you!","ko":"내가 가르쳐 줄게!"}],"qas":[{"q":"What is Gerald's own dance called?","qko":"제럴드만의 춤은 뭐라고 했을까?","a":"The Elephant Dance!","ako":"엘리펀트 댄스!"},{"q":"What can you do in your own way?","qko":"너만의 방법으로 할 수 있는 건 뭐가 있을까?","a":"I can dance my own way!","ako":"나만의 방법으로 춤출 수 있어!"}]},"10":{"yt":"https://www.youtube.com/watch?v=4EVKgOFlRRU","keys":[{"en":"Pigs make me sneeze!","ko":"돼지는 내가 재채기하게 해!"},{"en":"You are not allergic to pigs. You have a cold.","ko":"돼지 알레르기가 아니야. 감기에 걸린 거야."}],"qas":[{"q":"Why did Gerald sneeze so much?","qko":"제럴드는 왜 그렇게 재채기를 많이 했을까?","a":"He had a cold.","ako":"감기에 걸렸어!"},{"q":"What do you do when you sneeze?","qko":"재채기할 때는 어떻게 해야 할까?","a":"Cover my mouth!","ako":"입을 가려!"}]},"11":{"yt":"https://www.youtube.com/watch?v=cTWB5PE5vMk","keys":[{"en":"I am going!","ko":"나 갈 거야!"},{"en":"I am going to lunch!","ko":"나 점심 먹으러 가는 거야!"}],"qas":[{"q":"Where was Piggie going?","qko":"피기는 어디에 가려던 걸까?","a":"To eat lunch!","ako":"점심 먹으러!"},{"q":"What do you say when a friend leaves?","qko":"친구가 갈 때 뭐라고 말해 줄 수 있을까?","a":"See you soon!","ako":"또 만나!"}]},"12":{"yt":"https://www.youtube.com/watch?v=LEaec3UZTa4","keys":[{"en":"Can I play too?","ko":"나도 같이 놀아도 돼?"},{"en":"Let's find a new way to play!","ko":"새로운 방법으로 같이 놀자!"}],"qas":[{"q":"Why could Snake not catch the ball?","qko":"뱀은 왜 공을 못 잡았을까?","a":"Snake has no arms!","ako":"뱀은 팔이 없어!"},{"q":"How can you play with a friend who plays differently?","qko":"놀이 방법이 다른 친구와는 어떻게 놀면 좋을까?","a":"We can make a new rule!","ako":"새 규칙을 만들면 돼!"}]},"13":{"yt":"https://www.youtube.com/watch?v=CT4En1BngF0","keys":[{"en":"We are in a book!","ko":"우리, 책 속에 있대!"},{"en":"Please read us again!","ko":"우리를 다시 읽어 줘!"}],"qas":[{"q":"What word did Piggie make the reader say?","qko":"피기는 읽는 사람에게 무슨 말을 하게 했을까?","a":"Banana!","ako":"바나나!"},{"q":"What is your favorite word to say?","qko":"네가 제일 좋아하는 말은 뭐야?","a":"Banana!","ako":"바나나!"}]},"14":{"yt":"https://www.youtube.com/watch?v=jMDT-Yn2-Hw","keys":[{"en":"I broke my trunk!","ko":"내 코가 부러졌어!"},{"en":"It is a long, silly story.","ko":"길고도 엉뚱한 이야기야."}],"qas":[{"q":"How did Gerald really break his trunk?","qko":"제럴드는 정말 어떻게 코가 부러졌을까?","a":"He fell while running!","ako":"달려오다가 넘어졌어!"},{"q":"Who did Gerald want to tell first?","qko":"제럴드는 누구에게 제일 먼저 알려 주고 싶었을까?","a":"Piggie!","ako":"피기!"}]},"15":{"yt":"https://www.youtube.com/watch?v=jLSSmUG1OSg","keys":[{"en":"Should I share my ice cream?","ko":"아이스크림, 나눠 먹을까?"},{"en":"I will share my ice cream with you!","ko":"내 아이스크림 나눠 줄게!"}],"qas":[{"q":"What happened to Gerald's ice cream?","qko":"제럴드의 아이스크림은 어떻게 됐을까?","a":"It melted!","ako":"녹아 버렸어!"},{"q":"What do you like to share?","qko":"너는 뭘 나눠 먹는 걸 좋아해?","a":"I like to share cookies!","ako":"쿠키 나눠 먹는 게 좋아!"}]},"16":{"yt":"https://www.youtube.com/watch?v=Y6bvpFla8R4","keys":[{"en":"Happy Pig Day!","ko":"해피 피그 데이!"},{"en":"Happy Pig Day is for everyone who loves pigs!","ko":"해피 피그 데이는 돼지를 좋아하는 누구나의 날이야!"}],"qas":[{"q":"What did Piggie do on Happy Pig Day?","qko":"피기는 해피 피그 데이에 뭘 했을까?","a":"Piggie sang and danced!","ako":"노래하고 춤췄어!"},{"q":"What makes you feel happy and included?","qko":"다 같이 어울린다고 느낄 때는 언제야?","a":"When we all play together!","ako":"다 같이 놀 때!"}]},"17":{"yt":"https://www.youtube.com/watch?v=na4fwjFv8DQ","keys":[{"en":"Listen to my trumpet!","ko":"내 트럼펫 들어 봐!"},{"en":"I was speaking elephant!","ko":"나는 코끼리 말을 한 거야!"}],"qas":[{"q":"Why did Piggie play the trumpet?","qko":"피기는 왜 트럼펫을 불었을까?","a":"To talk like Gerald!","ako":"제럴드처럼 말하고 싶어서!"},{"q":"What can you say about a friend's drawing?","qko":"친구 그림을 봤을 때 어떻게 말해 줄 수 있을까?","a":"I like the colors!","ako":"색깔이 참 좋다!"}]},"18":{"yt":"https://www.youtube.com/watch?v=GtOfaTiNDT0","keys":[{"en":"Let's go for a drive!","ko":"드라이브 가자!"},{"en":"We do not have a car.","ko":"우리 차가 없어."}],"qas":[{"q":"What did they bring for the drive?","qko":"둘은 드라이브에 뭘 챙겼을까?","a":"A map and sunglasses!","ako":"지도랑 선글라스!"},{"q":"What can you play when there is no car?","qko":"차가 없어도 뭘 하고 놀 수 있을까?","a":"Let's play pirates!","ako":"해적 놀이 하자!"}]},"19":{"yt":"https://www.youtube.com/watch?v=y-4nYeyzfP0","keys":[{"en":"A big guy took my ball!","ko":"큰 녀석이 내 공을 가져갔어!"},{"en":"I am big. No one plays with me.","ko":"나는 너무 커서 아무도 같이 놀아 주지 않아."}],"qas":[{"q":"Who was the big guy?","qko":"큰 녀석은 누구였을까?","a":"A big whale!","ako":"커다란 고래!"},{"q":"What can you say to a new friend?","qko":"새 친구에게 뭐라고 말해 줄 수 있을까?","a":"Want to play with us?","ako":"같이 놀래?"}]},"20":{"yt":"https://www.youtube.com/watch?v=96M33ix2zGs","keys":[{"en":"I am a frog!","ko":"나는 개구리야!"},{"en":"I am a cow! Moo!","ko":"나는 소야! 음매!"}],"qas":[{"q":"What animal did Gerald pretend to be?","qko":"제럴드는 어떤 동물인 척했을까?","a":"A cow!","ako":"소!"},{"q":"What animal do you want to be?","qko":"너는 어떤 동물이 되고 싶어?","a":"I want to be a cat!","ako":"고양이가 되고 싶어!"}]},"21":{"yt":"https://www.youtube.com/watch?v=KweiSxOA_ZM","keys":[{"en":"My new friend is so fun!","ko":"내 새 친구 정말 재밌어!"},{"en":"You are still my best friend.","ko":"너는 여전히 내 가장 친한 친구야."}],"qas":[{"q":"What were Piggie and Brian drawing?","qko":"피기와 브라이언은 뭘 그리고 있었을까?","a":"Pictures of Gerald and Snake!","ako":"제럴드랑 뱀 그림!"},{"q":"How do you feel when your friend plays with someone else?","qko":"친구가 다른 친구와 놀면 기분이 어떨까?","a":"A little sad, but it is okay.","ako":"조금 슬프지만 괜찮아."}]},"22":{"yt":"https://www.youtube.com/watch?v=8sWlWyKfApc","keys":[{"en":"Waiting is not easy!","ko":"기다리는 건 쉽지 않아!"},{"en":"It was worth the wait!","ko":"기다리길 잘했지!"}],"qas":[{"q":"What was Piggie's surprise?","qko":"피기의 깜짝 선물은 뭐였을까?","a":"The starry night sky!","ako":"별이 가득한 밤하늘!"},{"q":"What helps you wait?","qko":"기다리기 힘들 때 어떻게 하면 기분이 나아질까?","a":"I sing a song!","ako":"노래를 불러!"}]},"23":{"yt":"https://www.youtube.com/watch?v=erDWjFAEnZs","keys":[{"en":"I will take a nap!","ko":"나 낮잠 잘 거야!"},{"en":"I am grumpy!","ko":"나 지금 까칠해!"}],"qas":[{"q":"Why was Gerald grumpy?","qko":"제럴드는 왜 까칠했을까?","a":"He was tired!","ako":"피곤했어!"},{"q":"What do you do when you feel grumpy?","qko":"까칠한 기분이 들 때는 어떻게 하면 좋을까?","a":"I take a nap!","ako":"낮잠을 자!"}]},"24":{"yt":"https://www.youtube.com/watch?v=7o4ZlUXLTn0","keys":[{"en":"I really like slop!","ko":"나는 슬롭이 정말 좋아!"},{"en":"I do not like slop, but I am glad I tried it!","ko":"나는 슬롭이 별로 안 좋아, 하지만 먹어 봐서 좋았어!"}],"qas":[{"q":"What is in the slop?","qko":"슬롭 안에는 뭐가 들었을까?","a":"Flies!","ako":"파리!"},{"q":"How do you say you do not like a food?","qko":"싫어하는 음식은 어떻게 말하면 좋을까?","a":"No thank you, I do not like it.","ako":"고마워, 나는 이건 싫어."}]},"25":{"yt":"https://www.youtube.com/watch?v=rwTZogeiHNg","keys":[{"en":"Thank you, thank you!","ko":"고마워, 고마워!"},{"en":"Thank you for reading our book!","ko":"우리 책을 읽어 줘서 고마워!"}],"qas":[{"q":"Who did Piggie say thank you to?","qko":"피기는 누구에게 고마워라고 했을까?","a":"To all the friends!","ako":"모든 친구들!"},{"q":"Who are you thankful for?","qko":"너는 누구에게 고맙다고 말하고 싶어?","a":"Mommy and Daddy!","ako":"엄마랑 아빠!"}]}};
+  BOOKS.forEach(function (b) {
+    var g = GUIDE[b.num] || GUIDE[String(b.num)];
+    if (g) { b.keys = g.keys || []; b.qas = g.qas || []; b.yt = g.yt || ''; }
+  });
+
+  var CLUSTERS_RAW = {"1": {"name": "처음 만난 날", "desc": "3~4세에게 먼저 권하는, 짧고 반복이 많은 책", "color": "#D9537A", "light": "#FBE7EC"}, "2": {"name": "웃음이 터지는 날", "desc": "과장과 반전이 살아 있는 유머 책", "color": "#CF8626", "light": "#FCF1DF"}, "3": {"name": "마음을 말하는 연습", "desc": "화·질투·나눔·기다림을 다루는 책", "color": "#4C6F9C", "light": "#E8EFF7"}, "4": {"name": "함께 어울리는 세상", "desc": "다름과 포함, 배려를 배우는 책", "color": "#3E8E7A", "light": "#E4F2ED"}, "5": {"name": "그리고 작별", "desc": "시리즈를 닫는 마지막 한 권", "color": "#8B5FA8", "light": "#F0E9F7"}};
+  var CL = {};
+  Object.keys(CLUSTERS_RAW).forEach(function (k) { CL[Number(k)] = CLUSTERS_RAW[k]; });
+  var TOTAL = BOOKS.length;
+
+  /* ---------- helpers ---------- */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function keyFor(kind, n) { return 'ep_' + kind + '_' + pad(n); }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function $(id) { return document.getElementById(id); }
+  function bookByNum(n) { for (var i = 0; i < BOOKS.length; i++) { if (BOOKS[i].num === n) return BOOKS[i]; } return null; }
+  function afterFrame(fn) { requestAnimationFrame(function () { requestAnimationFrame(fn); }); }
+
+  /* ---------- state (read only on load, never written on load) ---------- */
+  var state = { done: {}, cnt: {}, memo: {} };
+  BOOKS.forEach(function (b) {
+    var d = lsGet(keyFor('done', b.num));
+    state.done[b.num] = (d === '1' || d === 'true');
+    var c = parseInt(lsGet(keyFor('cnt', b.num)) || '0', 10);
+    state.cnt[b.num] = (isFinite(c) && c > 0) ? Math.min(c, 99) : 0;
+    var m = lsGet(keyFor('memo', b.num));
+    state.memo[b.num] = (m == null) ? '' : String(m).slice(0, 120);
+  });
+
+  var filter = 'all';
+  var tileEls = {};
+  var TABS = [];
+
+  var grid = $('grid');
+  var tabsEl = $('tabs');
+  var doneCountEl = $('doneCount');
+  var barFill = $('barFill');
+  var progressBar = $('progressBar');
+  var progressBubble = $('progressBubble');
+  var readsNote = $('readsNote');
+
+  /* ---------- tabs ---------- */
+  function buildTabs() {
+    var defs = [{ id: 'all', name: '전체', color: '#D9537A', isAll: true }];
+    Object.keys(CL).map(Number).sort(function (a, b) { return a - b; }).forEach(function (id) {
+      defs.push({ id: id, name: CL[id].name, color: CL[id].color });
+    });
+    defs.forEach(function (d) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab';
+      btn.dataset.filter = String(d.id);
+      btn.style.setProperty('--c', d.color);
+      btn.setAttribute('aria-pressed', 'false');
+      btn.innerHTML = '<span class="tab-dot" aria-hidden="true"></span><span>' + esc(d.name) + '</span><span class="tab-count"></span>';
+      btn.addEventListener('click', function () {
+        filter = d.isAll ? 'all' : d.id;
+        refresh();
+      });
+      tabsEl.appendChild(btn);
+      TABS.push({ id: d.isAll ? 'all' : d.id, el: btn, isAll: !!d.isAll });
+    });
+  }
+
+  /* ---------- tiles ---------- */
+  function buildTiles() {
+    BOOKS.forEach(function (b) {
+      var c = CL[b.c];
+      var el = document.createElement('article');
+      el.className = 'tile';
+      el.dataset.num = String(b.num);
+      el.style.setProperty('--c', c.color);
+      el.innerHTML =
+        '<div class="tile-top">' +
+          '<button type="button" class="tile-cover" aria-label="' + b.num + '번 ' + esc(b.ko) + ' 표지, 자세히 보기">' +
+            '<span class="tile-cover-fallback" aria-hidden="true">' +
+              '<span class="fb-num">' + pad(b.num) + '</span>' +
+              '<span class="fb-animals">🐘🐷</span>' +
+              '<span class="fb-ko">' + esc(b.ko) + '</span>' +
+            '</span>' +
+            '<img class="tile-cover-img" src="covers/' + pad(b.num) + '.jpg" alt="" loading="lazy" decoding="async">' +
+          '</button>' +
+          '<button type="button" class="stamp" aria-pressed="false" aria-label="' + b.num + '번 책 읽음 도장">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<button type="button" class="tile-open">' +
+          '<span class="tile-num"><span>' + pad(b.num) + '</span><span class="tile-dot" aria-hidden="true"></span></span>' +
+          '<span class="tile-ko">' + esc(b.ko) + '</span>' +
+          '<span class="tile-en">' + esc(b.en) + '</span>' +
+          '<span class="tile-meta"></span>' +
+        '</button>';
+      var coverBox = el.querySelector('.tile-cover');
+      var coverImg = el.querySelector('.tile-cover-img');
+      var showCover = function () { if (coverImg.naturalWidth > 1) coverBox.classList.add('has-img'); };
+      var hideCover = function () { coverBox.classList.remove('has-img'); };
+      coverImg.addEventListener('load', showCover);
+      coverImg.addEventListener('error', hideCover);
+      if (coverImg.complete) showCover();
+      var stampBtn = el.querySelector('.stamp');
+      var openBtn = el.querySelector('.tile-open');
+      stampBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleDone(b.num, true);
+      });
+      coverBox.addEventListener('click', function () { openSheet(b.num); });
+      openBtn.addEventListener('click', function () { openSheet(b.num); });
+      grid.appendChild(el);
+      tileEls[b.num] = el;
+    });
+  }
+
+  /* ---------- render ---------- */
+  function refresh() {
+    var doneN = 0, totalReads = 0;
+    BOOKS.forEach(function (b) {
+      if (state.done[b.num]) doneN++;
+      totalReads += state.cnt[b.num];
+    });
+    doneCountEl.textContent = String(doneN);
+    barFill.style.width = (doneN / TOTAL * 100) + '%';
+    progressBar.setAttribute('aria-valuenow', String(doneN));
+    progressBubble.classList.toggle('complete', doneN === TOTAL);
+    if (doneN === TOTAL) {
+      readsNote.textContent = '🎉 25권을 모두 읽었어요! 아이와 함께한 시간을 축하해요.';
+    } else if (totalReads === 0) {
+      readsNote.textContent = doneN === 0 ? '아직 읽은 책이 없어요. 첫 권을 펼쳐 볼까요?' : '함께 읽은 횟수를 세어 볼까요?';
+    } else {
+      readsNote.innerHTML = '함께 읽은 횟수 모두 <b>' + totalReads + '</b>번';
+    }
+
+    TABS.forEach(function (t) {
+      var pool = t.isAll ? BOOKS : BOOKS.filter(function (b) { return b.c === t.id; });
+      var c = 0;
+      for (var i = 0; i < pool.length; i++) { if (state.done[pool[i].num]) c++; }
+      t.el.querySelector('.tab-count').textContent = c + '/' + pool.length;
+      t.el.setAttribute('aria-pressed', (filter === t.id) ? 'true' : 'false');
+    });
+
+    BOOKS.forEach(function (b) {
+      var el = tileEls[b.num];
+      var done = !!state.done[b.num];
+      el.classList.toggle('read', done);
+      el.querySelector('.stamp').setAttribute('aria-pressed', done ? 'true' : 'false');
+      el.querySelector('.stamp').setAttribute('aria-label', b.num + '번 《' + b.ko + '》 ' + (done ? '읽음 도장 빼기' : '읽음 도장 찍기'));
+      var bits = [];
+      if (state.cnt[b.num] > 0) bits.push(state.cnt[b.num] + '번 읽음');
+      if (state.memo[b.num].trim()) bits.push('✎ 장면 메모');
+      el.querySelector('.tile-meta').textContent = bits.join(' · ');
+      el.querySelector('.tile-open').setAttribute('aria-label', b.num + '번 ' + b.ko + ' 자세히 보기');
+      el.hidden = !(filter === 'all' || b.c === filter);
+    });
+
+    syncRecord();
+  }
+
+  function toggleDone(n, animate) {
+    var next = !state.done[n];
+    state.done[n] = next;
+    lsSet(keyFor('done', n), next ? '1' : '0');
+    refresh();
+    if (animate && next && tileEls[n] && !tileEls[n].hidden) {
+      var st = tileEls[n].querySelector('.stamp');
+      st.classList.remove('pop');
+      void st.offsetWidth;
+      st.classList.add('pop');
+    }
+    if (n === openNum) {
+      sheetStamp.classList.remove('pop');
+      void sheetStamp.offsetWidth;
+      sheetStamp.classList.add('pop');
+    }
+  }
+
+  /* ---------- detail sheet ---------- */
+  var sheetWrap = $('sheetWrap');
+  var sheetClose = $('sheetClose');
+  var panelScroll = $('panelScroll');
+  var sheetNum = $('sheetNum');
+  var sheetCluster = $('sheetCluster');
+  var sheetValue = $('sheetValue');
+  var sheetTitle = $('sheetTitle');
+  var sheetEn = $('sheetEn');
+  var sheetShort = $('sheetShort');
+  var sheetStamp = $('sheetStamp');
+  var sheetStampText = $('sheetStampText');
+  var cntMinus = $('cntMinus');
+  var cntPlus = $('cntPlus');
+  var cntVal = $('cntVal');
+  var memoInput = $('memoInput');
+  var sheetPoint = $('sheetPoint');
+  var sheetWhy = $('sheetWhy');
+  var sheetRead = $('sheetRead');
+  var sheetCover = $('sheetCover');
+  var sheetCoverImg = $('sheetCoverImg');
+  var ytLinks = Array.prototype.slice.call(document.querySelectorAll('#ytLinks .yt-btn'));
+  var sheetKeys = $('sheetKeys');
+  var sheetQas = $('sheetQas');
+  sheetCoverImg.addEventListener('error', function () { sheetCover.classList.add('broken'); });
+
+  var openNum = null;
+  var sheetVisible = false;
+  var sheetReturnFocus = null;
+  var sheetHideTimer = null;
+
+  function syncRecord() {
+    if (openNum == null) return;
+    var done = !!state.done[openNum];
+    sheetStamp.setAttribute('aria-pressed', done ? 'true' : 'false');
+    sheetStampText.textContent = done ? '읽음! 다시 누르면 취소' : '읽음 도장 찍기';
+    cntVal.textContent = String(state.cnt[openNum]);
+    cntMinus.disabled = state.cnt[openNum] <= 0;
+    cntPlus.disabled = state.cnt[openNum] >= 99;
+    if (document.activeElement !== memoInput) memoInput.value = state.memo[openNum];
+  }
+
+  function makeLineRow(enText, koText) {
+    var row = document.createElement('div');
+    row.className = 'line-row';
+    var en = document.createElement('span');
+    en.className = 'en';
+    en.lang = 'en';
+    en.textContent = enText;
+    row.appendChild(en);
+    var ko = document.createElement('p');
+    ko.className = 'ko';
+    ko.textContent = koText;
+    row.appendChild(ko);
+    return row;
+  }
+
+  function populateSheet(b) {
+    var c = CL[b.c];
+    sheetNum.textContent = pad(b.num);
+    sheetCluster.textContent = c.name;
+    sheetCluster.style.background = c.light;
+    sheetCluster.style.color = '#3A2C1E';
+    sheetValue.textContent = b.value;
+    sheetTitle.textContent = b.ko;
+    sheetEn.textContent = b.en;
+    sheetCover.classList.remove('broken');
+    sheetCoverImg.src = 'covers/' + pad(b.num) + '.jpg';
+    sheetCoverImg.alt = b.en + ' 표지';
+    ytLinks.forEach(function (a) { a.hidden = (a.getAttribute('data-num') !== String(b.num)); });
+    sheetKeys.innerHTML = '';
+    (b.keys || []).forEach(function (it) {
+      var li = document.createElement('li');
+      li.className = 'say-item';
+      li.appendChild(makeLineRow(it.en, it.ko));
+      sheetKeys.appendChild(li);
+    });
+    sheetQas.innerHTML = '';
+    (b.qas || []).forEach(function (qa, i) {
+      var card = document.createElement('div');
+      card.className = 'qa-card';
+      var qLabel = document.createElement('span');
+      qLabel.className = 'qa-label';
+      qLabel.textContent = 'Q' + (i + 1) + ' 질문';
+      card.appendChild(qLabel);
+      card.appendChild(makeLineRow(qa.q, qa.qko));
+      var ans = document.createElement('div');
+      ans.className = 'qa-answer';
+      var aLabel = document.createElement('span');
+      aLabel.className = 'qa-label';
+      aLabel.textContent = '아이 답변 예시';
+      ans.appendChild(aLabel);
+      ans.appendChild(makeLineRow(qa.a, qa.ako));
+      card.appendChild(ans);
+      sheetQas.appendChild(card);
+    });
+    sheetShort.textContent = b.short;
+    sheetPoint.textContent = b.point;
+    sheetWhy.textContent = b.why;
+    sheetRead.textContent = b.read;
+    memoInput.value = state.memo[b.num];
+    panelScroll.scrollTop = 0;
+  }
+
+  function openSheet(n) {
+    var b = bookByNum(n);
+    if (!b) return;
+    openNum = n;
+    populateSheet(b);
+    sheetReturnFocus = document.activeElement;
+    if (sheetReturnFocus && sheetReturnFocus.closest && sheetReturnFocus.closest('.pick-wrap')) {
+      sheetReturnFocus = $('pickBtn');
+    }
+    clearTimeout(sheetHideTimer);
+    sheetVisible = true;
+    sheetWrap.hidden = false;
+    panelScroll.scrollTop = 0;
+    afterFrame(function () { sheetWrap.classList.add('open'); panelScroll.scrollTop = 0; });
+    syncScroll();
+    syncRecord();
+    setTimeout(function () { if (sheetVisible) sheetClose.focus({ preventScroll: true }); }, 80);
+  }
+
+  function closeSheet() {
+    if (!sheetVisible) return;
+    sheetVisible = false;
+    sheetWrap.classList.remove('open');
+    syncScroll();
+    clearTimeout(sheetHideTimer);
+    sheetHideTimer = setTimeout(function () {
+      if (!sheetVisible) sheetWrap.hidden = true;
+      openNum = null;
+    }, 360);
+    var back = sheetReturnFocus;
+    if (back && back.focus) setTimeout(function () { try { back.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+
+  sheetClose.addEventListener('click', closeSheet);
+  sheetWrap.querySelector('[data-close="sheet"]').addEventListener('click', closeSheet);
+
+  sheetStamp.addEventListener('click', function () {
+    if (openNum == null) return;
+    toggleDone(openNum, false);
+  });
+  cntPlus.addEventListener('click', function () {
+    if (openNum == null) return;
+    var v = Math.min(99, state.cnt[openNum] + 1);
+    state.cnt[openNum] = v;
+    lsSet(keyFor('cnt', openNum), String(v));
+    refresh();
+  });
+  cntMinus.addEventListener('click', function () {
+    if (openNum == null) return;
+    var v = Math.max(0, state.cnt[openNum] - 1);
+    state.cnt[openNum] = v;
+    lsSet(keyFor('cnt', openNum), String(v));
+    refresh();
+  });
+  memoInput.addEventListener('input', function () {
+    if (openNum == null) return;
+    var v = memoInput.value.slice(0, 120);
+    state.memo[openNum] = v;
+    lsSet(keyFor('memo', openNum), v);
+    refresh();
+  });
+
+  /* ---------- random pick ---------- */
+  var pickWrap = $('pickWrap');
+  var pickBtn = $('pickBtn');
+  var pickClose = $('pickClose');
+  var pickBubble = $('pickBubble');
+  var pickNum = $('pickNum');
+  var pickTitle = $('pickTitle');
+  var pickEn = $('pickEn');
+  var pickShort = $('pickShort');
+  var pickNote = $('pickNote');
+  var pickOpen = $('pickOpen');
+  var pickAgain = $('pickAgain');
+  var scopeUnread = $('scopeUnread');
+  var scopeAll = $('scopeAll');
+
+  var pickScope = 'unread';
+  var pickCurrent = null;
+  var pickVisible = false;
+  var pickRolling = false;
+  var rollTimer = null;
+  var pickHideTimer = null;
+  var pickReturnFocus = null;
+
+  function poolFor(scope) {
+    if (scope === 'unread') {
+      var un = BOOKS.filter(function (b) { return !state.done[b.num]; });
+      if (un.length) return { list: un, fellBack: false };
+      return { list: BOOKS.slice(), fellBack: true };
+    }
+    return { list: BOOKS.slice(), fellBack: false };
+  }
+
+  function showPick(b) {
+    pickNum.textContent = pad(b.num);
+    pickTitle.textContent = b.ko;
+    pickEn.textContent = b.en;
+    pickShort.textContent = b.short;
+  }
+
+  function stopRoll() {
+    if (rollTimer) { clearInterval(rollTimer); rollTimer = null; }
+    pickRolling = false;
+    pickOpen.disabled = false;
+    pickAgain.disabled = false;
+    pickBubble.classList.remove('rolling');
+  }
+
+  function settle(b) {
+    pickCurrent = b;
+    showPick(b);
+    pickBubble.classList.remove('pop');
+    void pickBubble.offsetWidth;
+    pickBubble.classList.add('pop');
+  }
+
+  function draw(animate) {
+    stopRoll();
+    var res = poolFor(pickScope);
+    var list = res.list;
+    if (res.fellBack) {
+      pickNote.textContent = '25권을 모두 읽었어요! 전체에서 한 권 골라 볼게요.';
+    } else if (pickScope === 'unread') {
+      pickNote.textContent = '아직 안 읽은 책 ' + list.length + '권 중에서 뽑았어요.';
+    } else {
+      pickNote.textContent = '전체 25권 중에서 뽑았어요.';
+    }
+    var idx = Math.floor(Math.random() * list.length);
+    if (list.length > 1 && pickCurrent && list[idx].num === pickCurrent.num) {
+      idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+    }
+    var finalBook = list[idx];
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!animate || reduce || list.length < 2) { settle(finalBook); return; }
+    pickRolling = true;
+    pickOpen.disabled = true;
+    pickAgain.disabled = true;
+    pickBubble.classList.add('rolling');
+    var steps = 0, totalSteps = 11;
+    rollTimer = setInterval(function () {
+      steps++;
+      if (steps >= totalSteps) {
+        stopRoll();
+        settle(finalBook);
+        return;
+      }
+      showPick(list[Math.floor(Math.random() * list.length)]);
+    }, 65);
+  }
+
+  function setScope(scope) {
+    pickScope = scope;
+    var unOn = scope === 'unread';
+    scopeUnread.classList.toggle('is-on', unOn);
+    scopeAll.classList.toggle('is-on', !unOn);
+    scopeUnread.setAttribute('aria-pressed', unOn ? 'true' : 'false');
+    scopeAll.setAttribute('aria-pressed', !unOn ? 'true' : 'false');
+  }
+
+  function openPick() {
+    pickReturnFocus = document.activeElement;
+    clearTimeout(pickHideTimer);
+    pickVisible = true;
+    pickWrap.hidden = false;
+    afterFrame(function () { pickWrap.classList.add('open'); });
+    syncScroll();
+    draw(true);
+    setTimeout(function () { if (pickVisible) pickClose.focus({ preventScroll: true }); }, 80);
+  }
+
+  function closePick(restoreFocus) {
+    if (!pickVisible) return;
+    stopRoll();
+    pickVisible = false;
+    pickWrap.classList.remove('open');
+    syncScroll();
+    clearTimeout(pickHideTimer);
+    pickHideTimer = setTimeout(function () { if (!pickVisible) pickWrap.hidden = true; }, 300);
+    if (restoreFocus !== false) {
+      var back = pickReturnFocus;
+      if (back && back.focus) setTimeout(function () { try { back.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    }
+  }
+
+  pickBtn.addEventListener('click', openPick);
+  pickClose.addEventListener('click', function () { closePick(true); });
+  pickWrap.querySelector('[data-close="pick"]').addEventListener('click', function () { closePick(true); });
+  scopeUnread.addEventListener('click', function () { setScope('unread'); draw(true); });
+  scopeAll.addEventListener('click', function () { setScope('all'); draw(true); });
+  pickAgain.addEventListener('click', function () { if (!pickRolling) draw(true); });
+  pickOpen.addEventListener('click', function () {
+    if (pickRolling || !pickCurrent) return;
+    var n = pickCurrent.num;
+    closePick(false);
+    openSheet(n);
+  });
+
+  /* ---------- scroll lock + keyboard ---------- */
+  function syncScroll() {
+    document.body.classList.toggle('no-scroll', sheetVisible || pickVisible);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') {
+      if (pickVisible) { closePick(true); }
+      else if (sheetVisible) { closeSheet(); }
+    }
+  });
+
+  /* ---------- boot (read only, no writes) ---------- */
+  buildTabs();
+  buildTiles();
+  refresh();
+})();
+</script>
+</body>
+</html>
